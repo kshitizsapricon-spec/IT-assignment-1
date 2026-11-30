@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BPT-109 Assignment-2 | Khushi 1826043</title>
+<style>
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+.top{background:var(--card);border-bottom:1px solid var(--line);padding:14px 16px 0;position:sticky;top:0;z-index:5}
+.in{max-width:900px;margin:0 auto}
+h1{font:700 1.25rem "Trebuchet MS",Arial,sans-serif;margin:0}
+.m{color:var(--mute);font-size:.88rem;margin:2px 0 10px}
+.navs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}
+.nb{all:unset;cursor:pointer;flex:0 0 auto;padding:6px 12px;border:1px solid var(--line);border-radius:8px;font:700 .9rem Arial,sans-serif;text-align:center;background:var(--card)}
+.nb small{display:block;font-weight:400;font-size:.7rem;color:var(--mute)}
+.nb[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+.nb[aria-pressed=true] small{color:#fff}
+@media (prefers-color-scheme:dark){.nb[aria-pressed=true],.nb[aria-pressed=true] small{color:#0f1720}}
+.nb:focus-visible,.pb:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.bar{max-width:900px;margin:10px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.pb{all:unset;cursor:pointer;border:1px solid var(--a);color:var(--a);padding:6px 12px;border-radius:6px;font:600 .85rem Arial,sans-serif}
+iframe{display:block;width:100%;border:0;min-height:300px;background:transparent}
+.qs{max-width:960px;margin:0 auto}
+@media print{.top,.bar{display:none}.qs{display:block!important;page-break-after:always}}
+</style></head><body>
+<div class="top"><div class="in">
+<h1>BPT-109 Assignment-2: Computer Organisation</h1>
+<div class="m"><b>Name:</b> Khushi &nbsp;|&nbsp; <b>Roll No.:</b> 1826043 &nbsp;|&nbsp; Questions 1 to 8</div>
+<div class="navs" id="navs"><button class="nb" data-i="0" aria-pressed="false">Q1<small>CPU & memory types</small></button><button class="nb" data-i="1" aria-pressed="false">Q2<small>Instruction cycle</small></button><button class="nb" data-i="2" aria-pressed="false">Q3<small>Magnetic storage</small></button><button class="nb" data-i="3" aria-pressed="false">Q4<small>Sequential vs direct</small></button><button class="nb" data-i="4" aria-pressed="false">Q5<small>RAM vs ROM</small></button><button class="nb" data-i="5" aria-pressed="false">Q6<small>Archival storage</small></button><button class="nb" data-i="6" aria-pressed="false">Q7<small>CPU performance</small></button><button class="nb" data-i="7" aria-pressed="false">Q8<small>Lab system design</small></button></div></div></div>
+<div class="bar"><button class="pb" id="prev">Previous</button><button class="pb" id="next">Next</button><button class="pb" id="all">Print all questions</button></div>
+<section class="qs" id="s0" hidden><iframe title="Q1 CPU & memory types" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q1 – CPU Components &amp; Main Memory | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:26px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 4px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+button.card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;display:block;min-height:150px}
+button.card:focus-visible,.tab:focus-visible,.opt:focus-visible,.btn:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+button.card .t{font:700 1.05rem &quot;Trebuchet MS&quot;,Arial,sans-serif;color:var(--a);display:block;margin-bottom:6px}
+button.card .d{font-size:.95rem}
+button.card .more{display:none;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--mute)}
+button.card[aria-expanded=true]{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+button.card[aria-expanded=true] .more{display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font:600 .92rem Arial,sans-serif;background:var(--card)}
+.tab[aria-selected=true]{background:var(--b);border-color:var(--b);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px}
+.panel h3{margin:0 0 6px;font:700 1.1rem &quot;Trebuchet MS&quot;,Arial,sans-serif}
+.key{background:rgba(194,65,12,.1);border-left:4px solid var(--b);padding:8px 12px;margin:10px 0 0;border-radius:0 6px 6px 0;font-family:Arial,sans-serif;font-size:.94rem}
+table{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.9rem}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--a);color:#fff}
+@media (prefers-color-scheme:dark){th{color:#0f1720}}
+.scroll{overflow-x:auto}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+@media (prefers-color-scheme:dark){.btn{color:#0f1720}}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media print{.btn,.tabs,#quiz{display:none}button.card .more{display:block!important}.panel[hidden]{display:block!important}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;Computer Organisation – Question 1&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Remembering (Knowledge) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keywords:&lt;/b&gt; List, Identify&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; List the three main functional components of the CPU and identify four types of main memory (RAM, ROM, cache memory and registers), stating one key characteristic of each.&lt;/div&gt;
+
+&lt;h2&gt;Part A: Three functional components of the CPU&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Tap a card to see more detail.&lt;/p&gt;
+&lt;div class=&quot;grid&quot;&gt;
+  &lt;button class=&quot;card&quot; aria-expanded=&quot;false&quot;&gt;&lt;span class=&quot;t&quot;&gt;1. Arithmetic Logic Unit (ALU)&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;Performs arithmetic (add, subtract) and logical (AND, OR, NOT, compare) operations.&lt;/span&gt;&lt;span class=&quot;more&quot;&gt;Takes operands from registers, computes the result and sets status flags (zero, carry, overflow).&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;card&quot; aria-expanded=&quot;false&quot;&gt;&lt;span class=&quot;t&quot;&gt;2. Control Unit (CU)&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;Fetches, decodes and directs execution of instructions.&lt;/span&gt;&lt;span class=&quot;more&quot;&gt;Generates timing and control signals that coordinate the ALU, registers, memory and I/O devices.&lt;/span&gt;&lt;/button&gt;
+  &lt;button class=&quot;card&quot; aria-expanded=&quot;false&quot;&gt;&lt;span class=&quot;t&quot;&gt;3. Registers&lt;/span&gt;&lt;span class=&quot;d&quot;&gt;Small, very fast storage locations inside the CPU.&lt;/span&gt;&lt;span class=&quot;more&quot;&gt;Hold data, addresses and instructions being processed, e.g. Program Counter (PC), Instruction Register (IR), Accumulator.&lt;/span&gt;&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Part B: Four types of memory&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Select a type to see its key characteristic.&lt;/p&gt;
+&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;panel&quot; id=&quot;panel&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;Summary table&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table&gt;
+&lt;tr&gt;&lt;th&gt;Memory&lt;/th&gt;&lt;th&gt;Key characteristic&lt;/th&gt;&lt;th&gt;Volatile?&lt;/th&gt;&lt;th&gt;Relative speed&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;RAM&lt;/td&gt;&lt;td&gt;Read/write main working memory; temporarily holds running programs and data&lt;/td&gt;&lt;td&gt;Yes&lt;/td&gt;&lt;td&gt;Fast&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ROM&lt;/td&gt;&lt;td&gt;Permanent, mostly read-only; stores boot-up firmware (BIOS)&lt;/td&gt;&lt;td&gt;No&lt;/td&gt;&lt;td&gt;Moderate&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cache memory&lt;/td&gt;&lt;td&gt;Small, fast buffer between CPU and RAM that holds frequently used data&lt;/td&gt;&lt;td&gt;Yes&lt;/td&gt;&lt;td&gt;Very fast&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Registers&lt;/td&gt;&lt;td&gt;Smallest and fastest storage, located inside the CPU&lt;/td&gt;&lt;td&gt;Yes&lt;/td&gt;&lt;td&gt;Fastest&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn&quot; id=&quot;reset&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043). Note: registers are both a CPU component and the fastest level of the memory hierarchy.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+var mem=[
+[&quot;RAM&quot;,&quot;Random Access Memory&quot;,&quot;Main working memory. Programs and data in use are loaded here so the CPU can read and write them quickly.&quot;,&quot;Volatile: its contents are lost when power is switched off.&quot;],
+[&quot;ROM&quot;,&quot;Read-Only Memory&quot;,&quot;Stores permanent instructions such as the boot loader/BIOS needed to start the computer.&quot;,&quot;Non-volatile: its contents are retained without power.&quot;],
+[&quot;Cache&quot;,&quot;Cache memory&quot;,&quot;A small, high-speed memory (L1, L2, L3) placed between the CPU and RAM that stores frequently accessed data and instructions.&quot;,&quot;Much faster than RAM, so it reduces the average memory access time.&quot;],
+[&quot;Registers&quot;,&quot;CPU registers&quot;,&quot;Tiny storage cells inside the CPU that hold the data, addresses and instructions currently being processed.&quot;,&quot;Fastest and smallest memory, with very limited capacity (a few bytes each).&quot;]
+];
+var tabs=document.getElementById(&quot;tabs&quot;),panel=document.getElementById(&quot;panel&quot;);
+function show(i){
+  [].forEach.call(tabs.children,function(t,j){t.setAttribute(&quot;aria-selected&quot;,j===i)});
+  var m=mem[i];
+  panel.innerHTML=&quot;&lt;h3&gt;&quot;+m[1]+&quot;&lt;/h3&gt;&lt;div&gt;&quot;+m[2]+&quot;&lt;/div&gt;&lt;div class=&#x27;key&#x27;&gt;&lt;b&gt;Key characteristic:&lt;/b&gt; &quot;+m[3]+&quot;&lt;/div&gt;&quot;;
+}
+mem.forEach(function(m,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.setAttribute(&quot;role&quot;,&quot;tab&quot;);b.textContent=m[0];
+  b.onclick=function(){show(i)};tabs.appendChild(b);
+});
+show(0);
+
+[].forEach.call(document.querySelectorAll(&quot;button.card&quot;),function(c){
+  c.onclick=function(){c.setAttribute(&quot;aria-expanded&quot;,c.getAttribute(&quot;aria-expanded&quot;)!==&quot;true&quot;)};
+});
+
+var qs=[
+[&quot;Which CPU component performs logical comparisons?&quot;,[&quot;Control Unit&quot;,&quot;ALU&quot;,&quot;ROM&quot;],1],
+[&quot;Which memory is non-volatile and stores boot firmware?&quot;,[&quot;ROM&quot;,&quot;RAM&quot;,&quot;Cache&quot;],0],
+[&quot;Which is the fastest memory of all?&quot;,[&quot;RAM&quot;,&quot;Cache&quot;,&quot;Registers&quot;],2],
+[&quot;Which memory loses its contents when power is off?&quot;,[&quot;ROM&quot;,&quot;RAM&quot;,&quot;Both ROM and RAM&quot;],1]
+];
+var done=0,sc=0,quiz=document.getElementById(&quot;quiz&quot;),scoreEl=document.getElementById(&quot;score&quot;);
+function build(){
+  quiz.innerHTML=&quot;&quot;;done=0;sc=0;scoreEl.textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var answered=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(answered)return;answered=true;done++;
+        var kids=d.querySelectorAll(&quot;.opt&quot;);
+        kids[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)scoreEl.textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    quiz.appendChild(d);
+  });
+}
+document.getElementById(&quot;reset&quot;).onclick=build;
+build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s1" hidden><iframe title="Q2 Instruction cycle" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q2 – Instruction Cycle | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.phases{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.ph{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:8px;padding:12px 14px;font-size:.94rem}
+.ph b{font-family:&quot;Trebuchet MS&quot;,Arial,sans-serif;display:block;margin-bottom:4px;color:var(--a)}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px}
+.regs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-bottom:12px}
+.reg{border:2px solid var(--line);border-radius:6px;padding:6px 10px;font-family:Arial,sans-serif;transition:background .2s,border-color .2s}
+.reg small{display:block;color:var(--mute);font-size:.75rem}
+.reg span{font:700 1rem &quot;Courier New&quot;,monospace}
+.reg.on{background:var(--hl);border-color:var(--b)}
+.units{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;font-family:Arial,sans-serif;font-size:.9rem}
+.unit{flex:1 1 130px;text-align:center;padding:8px;border:2px solid var(--line);border-radius:6px;font-weight:700}
+.unit.on{background:var(--a);border-color:var(--a);color:#fff}
+@media (prefers-color-scheme:dark){.unit.on{color:#0f1720}}
+.mem{width:100%;border-collapse:collapse;font-family:&quot;Courier New&quot;,monospace;font-size:.9rem;margin-bottom:12px}
+.mem td,.mem th{border:1px solid var(--line);padding:5px 8px;text-align:left}
+.mem th{font-family:Arial,sans-serif;background:var(--bg)}
+.mem tr.on td{background:var(--hl)}
+.say{border-left:4px solid var(--b);background:rgba(194,65,12,.08);padding:10px 12px;border-radius:0 6px 6px 0;font-family:Arial,sans-serif;font-size:.95rem;min-height:84px}
+.say b{display:block;margin-bottom:2px}
+.ctl{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+.btn[disabled]{opacity:.4;cursor:default}
+@media (prefers-color-scheme:dark){.btn{color:#0f1720}.btn.alt{color:var(--a)}}
+.btn:focus-visible,.opt:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#st{font:600 .9rem Arial,sans-serif;color:var(--mute)}
+table.t{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.9rem}
+.t th,.t td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.t th{background:var(--a);color:#fff}
+@media (prefers-color-scheme:dark){.t th{color:#0f1720}}
+.scroll{overflow-x:auto}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media print{.ctl,#quiz,#score{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;Computer Organisation – Question 2&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Understanding (Comprehension) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keyword:&lt;/b&gt; Explain&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Explain the fetch–decode–execute instruction cycle, detailing how the control unit, ALU and CPU registers (PC, IR, MAR, MDR, accumulator) interact with main memory while a program instruction is processed.&lt;/div&gt;
+
+&lt;h2&gt;The cycle in brief&lt;/h2&gt;
+&lt;div class=&quot;phases&quot;&gt;
+  &lt;div class=&quot;ph&quot;&gt;&lt;b&gt;Fetch&lt;/b&gt;The address in the PC is copied to the MAR. The control unit issues a memory-read signal, and the instruction travels from memory into the MDR, then into the IR. The PC is incremented to point to the next instruction.&lt;/div&gt;
+  &lt;div class=&quot;ph&quot;&gt;&lt;b&gt;Decode&lt;/b&gt;The control unit interprets the opcode held in the IR to find out which operation is required and where the operand is (the address field).&lt;/div&gt;
+  &lt;div class=&quot;ph&quot;&gt;&lt;b&gt;Execute&lt;/b&gt;If an operand is needed, its address goes to the MAR and the data arrives in the MDR. The ALU operates on the MDR and the accumulator, and the result is stored in the accumulator (or written back to memory).&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Step-through simulation&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Example instruction: &lt;code&gt;ADD 200&lt;/code&gt; stored at address 100 (adds the value at address 200 to the accumulator). Use Next to watch each register change.&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;units&quot;&gt;
+    &lt;div class=&quot;unit&quot; id=&quot;u-cu&quot;&gt;Control Unit&lt;/div&gt;
+    &lt;div class=&quot;unit&quot; id=&quot;u-alu&quot;&gt;ALU&lt;/div&gt;
+    &lt;div class=&quot;unit&quot; id=&quot;u-mem&quot;&gt;Main Memory&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;regs&quot;&gt;
+    &lt;div class=&quot;reg&quot; id=&quot;r-pc&quot;&gt;&lt;small&gt;PC&lt;/small&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;reg&quot; id=&quot;r-mar&quot;&gt;&lt;small&gt;MAR&lt;/small&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;reg&quot; id=&quot;r-mdr&quot;&gt;&lt;small&gt;MDR&lt;/small&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;reg&quot; id=&quot;r-ir&quot;&gt;&lt;small&gt;IR&lt;/small&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+    &lt;div class=&quot;reg&quot; id=&quot;r-acc&quot;&gt;&lt;small&gt;ACC&lt;/small&gt;&lt;span&gt;&lt;/span&gt;&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;table class=&quot;mem&quot;&gt;
+    &lt;tr&gt;&lt;th&gt;Address&lt;/th&gt;&lt;th&gt;Contents&lt;/th&gt;&lt;/tr&gt;
+    &lt;tr id=&quot;m100&quot;&gt;&lt;td&gt;100&lt;/td&gt;&lt;td&gt;ADD 200&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr id=&quot;m101&quot;&gt;&lt;td&gt;101&lt;/td&gt;&lt;td&gt;(next instruction)&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr id=&quot;m200&quot;&gt;&lt;td&gt;200&lt;/td&gt;&lt;td&gt;5&lt;/td&gt;&lt;/tr&gt;
+  &lt;/table&gt;
+  &lt;div class=&quot;say&quot; id=&quot;say&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;ctl&quot;&gt;
+    &lt;button class=&quot;btn alt&quot; id=&quot;prev&quot;&gt;Back&lt;/button&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;next&quot;&gt;Next step&lt;/button&gt;
+    &lt;button class=&quot;btn alt&quot; id=&quot;play&quot;&gt;Auto-play&lt;/button&gt;
+    &lt;button class=&quot;btn alt&quot; id=&quot;rst&quot;&gt;Reset&lt;/button&gt;
+    &lt;span id=&quot;st&quot;&gt;&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Role of each component&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;t&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Component&lt;/th&gt;&lt;th&gt;Role during the cycle&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Program Counter (PC)&lt;/td&gt;&lt;td&gt;Holds the address of the next instruction; incremented after each fetch.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Memory Address Register (MAR)&lt;/td&gt;&lt;td&gt;Holds the address of the memory location being read or written; connected to the address bus.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Memory Data Register (MDR)&lt;/td&gt;&lt;td&gt;Temporarily holds the data or instruction just read from, or about to be written to, memory; connected to the data bus.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Instruction Register (IR)&lt;/td&gt;&lt;td&gt;Holds the current instruction while it is decoded and executed.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Accumulator (ACC)&lt;/td&gt;&lt;td&gt;Holds one ALU operand and receives the result.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Control Unit (CU)&lt;/td&gt;&lt;td&gt;Decodes the instruction and sends timing and control signals (memory read/write, register loads, ALU function).&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;ALU&lt;/td&gt;&lt;td&gt;Carries out the arithmetic or logic operation and updates status flags.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Main memory&lt;/td&gt;&lt;td&gt;Stores instructions and data; returns the content of the addressed location on a read.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;ctl&quot;&gt;
+  &lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+  &lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043). The cycle repeats continuously: after execute, the CPU fetches the instruction now addressed by the PC.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+var S=[
+{pc:&quot;100&quot;,mar:&quot;–&quot;,mdr:&quot;–&quot;,ir:&quot;–&quot;,acc:&quot;3&quot;,on:[&quot;pc&quot;],u:[],m:[],h:&quot;Start&quot;,t:&quot;The program counter holds 100, the address of the next instruction. The accumulator already holds 3.&quot;},
+{pc:&quot;100&quot;,mar:&quot;100&quot;,mdr:&quot;–&quot;,ir:&quot;–&quot;,acc:&quot;3&quot;,on:[&quot;mar&quot;],u:[&quot;cu&quot;],m:[],h:&quot;Fetch (1): MAR ← PC&quot;,t:&quot;The control unit copies the address in the PC into the MAR, which places it on the address bus.&quot;},
+{pc:&quot;100&quot;,mar:&quot;100&quot;,mdr:&quot;ADD 200&quot;,ir:&quot;–&quot;,acc:&quot;3&quot;,on:[&quot;mdr&quot;],u:[&quot;cu&quot;,&quot;mem&quot;],m:[&quot;m100&quot;],h:&quot;Fetch (2): read memory&quot;,t:&quot;The control unit sends a memory-read signal. Memory returns the contents of address 100 over the data bus and they are loaded into the MDR.&quot;},
+{pc:&quot;101&quot;,mar:&quot;100&quot;,mdr:&quot;ADD 200&quot;,ir:&quot;ADD 200&quot;,acc:&quot;3&quot;,on:[&quot;ir&quot;,&quot;pc&quot;],u:[&quot;cu&quot;],m:[],h:&quot;Fetch (3): IR ← MDR, PC ← PC + 1&quot;,t:&quot;The instruction is moved from the MDR to the IR. The PC is incremented to 101, ready for the next instruction.&quot;},
+{pc:&quot;101&quot;,mar:&quot;100&quot;,mdr:&quot;ADD 200&quot;,ir:&quot;ADD 200&quot;,acc:&quot;3&quot;,on:[&quot;ir&quot;],u:[&quot;cu&quot;],m:[],h:&quot;Decode&quot;,t:&quot;The control unit decodes the IR: opcode = ADD, operand address = 200. It prepares the control signals for the execute stage.&quot;},
+{pc:&quot;101&quot;,mar:&quot;200&quot;,mdr:&quot;ADD 200&quot;,ir:&quot;ADD 200&quot;,acc:&quot;3&quot;,on:[&quot;mar&quot;],u:[&quot;cu&quot;],m:[],h:&quot;Execute (1): MAR ← address field of IR&quot;,t:&quot;The operand address 200 is copied from the IR into the MAR so the data operand can be fetched.&quot;},
+{pc:&quot;101&quot;,mar:&quot;200&quot;,mdr:&quot;5&quot;,ir:&quot;ADD 200&quot;,acc:&quot;3&quot;,on:[&quot;mdr&quot;],u:[&quot;cu&quot;,&quot;mem&quot;],m:[&quot;m200&quot;],h:&quot;Execute (2): read operand&quot;,t:&quot;Memory is read again. The value 5 at address 200 arrives in the MDR.&quot;},
+{pc:&quot;101&quot;,mar:&quot;200&quot;,mdr:&quot;5&quot;,ir:&quot;ADD 200&quot;,acc:&quot;8&quot;,on:[&quot;acc&quot;],u:[&quot;alu&quot;,&quot;cu&quot;],m:[],h:&quot;Execute (3): ACC ← ACC + MDR&quot;,t:&quot;The ALU adds the accumulator (3) and the MDR (5). The result 8 is stored in the accumulator and status flags are updated.&quot;},
+{pc:&quot;101&quot;,mar:&quot;200&quot;,mdr:&quot;5&quot;,ir:&quot;ADD 200&quot;,acc:&quot;8&quot;,on:[&quot;pc&quot;],u:[&quot;cu&quot;],m:[&quot;m101&quot;],h:&quot;Cycle complete&quot;,t:&quot;The instruction is finished. The PC (101) now points to the next instruction, and the fetch stage begins again.&quot;}
+];
+var i=0,timer=null;
+function $(x){return document.getElementById(x)}
+function render(){
+  var s=S[i];
+  [&quot;pc&quot;,&quot;mar&quot;,&quot;mdr&quot;,&quot;ir&quot;,&quot;acc&quot;].forEach(function(k){
+    var e=$(&quot;r-&quot;+k);e.querySelector(&quot;span&quot;).textContent=s[k];
+    e.classList.toggle(&quot;on&quot;,s.on.indexOf(k)&gt;-1);
+  });
+  [&quot;cu&quot;,&quot;alu&quot;,&quot;mem&quot;].forEach(function(k){$(&quot;u-&quot;+k).classList.toggle(&quot;on&quot;,s.u.indexOf(k)&gt;-1)});
+  [&quot;m100&quot;,&quot;m101&quot;,&quot;m200&quot;].forEach(function(k){$(k).classList.toggle(&quot;on&quot;,s.m.indexOf(k)&gt;-1)});
+  $(&quot;say&quot;).innerHTML=&quot;&lt;b&gt;&quot;+s.h+&quot;&lt;/b&gt;&quot;+s.t;
+  $(&quot;st&quot;).textContent=&quot;Step &quot;+i+&quot; of &quot;+(S.length-1);
+  $(&quot;prev&quot;).disabled=i===0;$(&quot;next&quot;).disabled=i===S.length-1;
+}
+function stop(){if(timer){clearInterval(timer);timer=null;$(&quot;play&quot;).textContent=&quot;Auto-play&quot;}}
+$(&quot;next&quot;).onclick=function(){stop();if(i&lt;S.length-1){i++;render()}};
+$(&quot;prev&quot;).onclick=function(){stop();if(i&gt;0){i--;render()}};
+$(&quot;rst&quot;).onclick=function(){stop();i=0;render()};
+$(&quot;play&quot;).onclick=function(){
+  if(timer){stop();return}
+  if(i===S.length-1)i=0;
+  render();$(&quot;play&quot;).textContent=&quot;Pause&quot;;
+  timer=setInterval(function(){if(i&lt;S.length-1){i++;render()}else stop()},2200);
+};
+render();
+
+var qs=[
+[&quot;Which register holds the address of the next instruction to be fetched?&quot;,[&quot;MAR&quot;,&quot;PC&quot;,&quot;IR&quot;],1],
+[&quot;Where does an instruction go immediately after it is read from memory?&quot;,[&quot;MDR&quot;,&quot;ACC&quot;,&quot;ALU&quot;],0],
+[&quot;Which unit decodes the opcode and issues control signals?&quot;,[&quot;Control Unit&quot;,&quot;ALU&quot;,&quot;MDR&quot;],0],
+[&quot;Where is the result of an ADD operation stored in this model?&quot;,[&quot;PC&quot;,&quot;MAR&quot;,&quot;Accumulator&quot;],2]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s2" hidden><iframe title="Q3 Magnetic storage" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q3 – Magnetic Storage in a University | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.flow{display:grid;gap:8px}
+.node{all:unset;cursor:pointer;display:block;box-sizing:border-box;background:var(--card);border:2px solid var(--line);border-radius:8px;padding:10px 14px;font-family:Arial,sans-serif}
+.node b{display:block;color:var(--a);font-family:&quot;Trebuchet MS&quot;,Arial,sans-serif}
+.node small{color:var(--mute)}
+.node.sel{border-color:var(--b);background:var(--hl)}
+.arrow{text-align:center;color:var(--mute);font:600 .85rem Arial,sans-serif}
+.node:focus-visible,.day:focus-visible,.opt:focus-visible,.btn:focus-visible,.ev:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.say{border-left:4px solid var(--b);background:rgba(194,65,12,.08);padding:10px 12px;border-radius:0 6px 6px 0;font-family:Arial,sans-serif;font-size:.95rem;margin-top:10px;min-height:70px}
+.say b{display:block;margin-bottom:2px}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:8px;padding:12px 14px;font-size:.94rem}
+.box.t{border-top-color:var(--b)}
+.box h3{margin:0 0 6px;font:700 1.05rem &quot;Trebuchet MS&quot;,Arial,sans-serif}
+.box ul{margin:0;padding-left:18px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{all:unset;cursor:pointer;text-align:center;padding:10px 2px;border:2px solid var(--line);border-radius:6px;background:var(--card);font:600 .85rem Arial,sans-serif}
+.day small{display:block;font-weight:400;color:var(--mute);font-size:.7rem}
+.day.full{border-color:var(--b)}
+.day.sel{background:var(--a);color:#fff;border-color:var(--a)}
+.day.sel small{color:#fff}
+@media (prefers-color-scheme:dark){.day.sel,.day.sel small{color:#0f1720}}
+.evs{display:flex;flex-wrap:wrap;gap:8px}
+.ev{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;background:var(--card);font:600 .9rem Arial,sans-serif}
+.ev.sel{background:var(--b);border-color:var(--b);color:#fff}
+table.tb{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.9rem}
+.tb th,.tb td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tb th{background:var(--a);color:#fff}
+@media (prefers-color-scheme:dark){.tb th{color:#0f1720}}
+.scroll{overflow-x:auto}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+@media (prefers-color-scheme:dark){.btn{color:#0f1720}}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media print{.btn,#quiz,#score{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;BPT-109 Assignment-2 – Question 3&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Applying (Application) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keyword:&lt;/b&gt; Demonstrate&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Demonstrate how magnetic disks (hard disk drives) and magnetic tape can be deployed in a university computer centre to store live student records and to take periodic backups of the same data.&lt;/div&gt;
+
+&lt;h2&gt;1. Storage set-up in the computer centre&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Tap each stage to see what it does.&lt;/p&gt;
+&lt;div class=&quot;flow&quot; id=&quot;flow&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;say&quot; id=&quot;flowsay&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;2. Why each medium is used for its job&lt;/h2&gt;
+&lt;div class=&quot;cols&quot;&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;h3&gt;Magnetic disk (HDD): live records&lt;/h3&gt;&lt;ul&gt;
+    &lt;li&gt;Direct (random) access: any student record is found in milliseconds&lt;/li&gt;
+    &lt;li&gt;Supports constant reading and writing: admissions, fees, attendance, results&lt;/li&gt;
+    &lt;li&gt;Organised as RAID so one failed drive does not stop the system&lt;/li&gt;
+    &lt;li&gt;Online and always available to the student portal&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+  &lt;div class=&quot;box t&quot;&gt;&lt;h3&gt;Magnetic tape: backups&lt;/h3&gt;&lt;ul&gt;
+    &lt;li&gt;Very low cost per GB, so many copies can be kept&lt;/li&gt;
+    &lt;li&gt;Sequential access is fine because backups are written and read in bulk&lt;/li&gt;
+    &lt;li&gt;Cartridges are removable and can be stored offline, off-site&lt;/li&gt;
+    &lt;li&gt;Offline copies are safe from virus attacks and accidental deletion&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;3. Weekly backup schedule&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Example policy: full backup every Sunday, incremental backups on other days. Tap a day to see the backup and the restore needed.&lt;/p&gt;
+&lt;div class=&quot;days&quot; id=&quot;days&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;say&quot; id=&quot;daysay&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;4. Which medium recovers the data?&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Choose an incident.&lt;/p&gt;
+&lt;div class=&quot;evs&quot; id=&quot;evs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;say&quot; id=&quot;evsay&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;5. Summary comparison&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tb&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Feature&lt;/th&gt;&lt;th&gt;Hard disk drive&lt;/th&gt;&lt;th&gt;Magnetic tape&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Role&lt;/td&gt;&lt;td&gt;Live student database&lt;/td&gt;&lt;td&gt;Periodic backup and archive&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Access&lt;/td&gt;&lt;td&gt;Random / direct&lt;/td&gt;&lt;td&gt;Sequential&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Speed to find one record&lt;/td&gt;&lt;td&gt;Milliseconds&lt;/td&gt;&lt;td&gt;Seconds to minutes&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cost per GB&lt;/td&gt;&lt;td&gt;Higher&lt;/td&gt;&lt;td&gt;Lowest&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Location&lt;/td&gt;&lt;td&gt;Online in server room&lt;/td&gt;&lt;td&gt;Offline in fire-safe vault / off-site&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Protection&lt;/td&gt;&lt;td&gt;RAID mirroring and parity&lt;/td&gt;&lt;td&gt;Physical separation, multiple generations&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043), BPT-109 Assignment-2.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function $(x){return document.getElementById(x)}
+var flow=[
+[&quot;Student record system&quot;,&quot;Admissions, fees, exams and attendance staff enter data through the university software.&quot;,&quot;Staff and students use the application; every transaction is sent to the database server.&quot;],
+[&quot;Database server + HDD array (RAID)&quot;,&quot;Live student records are stored on magnetic hard disks.&quot;,&quot;The records sit on hard disks in a RAID array (for example RAID 5 or 10). Random access gives instant lookups, and RAID keeps the system running if one disk fails.&quot;],
+[&quot;Backup server and software&quot;,&quot;Runs the backup schedule automatically at night.&quot;,&quot;The backup software reads changed data from the HDD array during low-usage hours, compresses it and writes it to the tape drives.&quot;],
+[&quot;Tape library (LTO cartridges)&quot;,&quot;Magnetic tape cartridges receive the backup copies.&quot;,&quot;Data is streamed sequentially onto tape cartridges. Each cartridge is labelled with the date and backup type, and verified after writing.&quot;],
+[&quot;Fire-safe vault / off-site storage&quot;,&quot;Weekly full-backup tapes are moved out of the computer room.&quot;,&quot;Tapes are rotated to a fireproof cabinet or a second campus. This protects against fire, theft, flood and ransomware.&quot;]
+];
+var fl=$(&quot;flow&quot;);
+flow.forEach(function(f,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;node&quot;;b.innerHTML=&quot;&lt;b&gt;&quot;+f[0]+&quot;&lt;/b&gt;&lt;small&gt;&quot;+f[1]+&quot;&lt;/small&gt;&quot;;
+  b.onclick=function(){
+    [].forEach.call(fl.querySelectorAll(&quot;.node&quot;),function(n){n.classList.remove(&quot;sel&quot;)});
+    b.classList.add(&quot;sel&quot;);$(&quot;flowsay&quot;).innerHTML=&quot;&lt;b&gt;&quot;+f[0]+&quot;&lt;/b&gt;&quot;+f[2];
+  };
+  fl.appendChild(b);
+  if(i&lt;flow.length-1){var a=document.createElement(&quot;div&quot;);a.className=&quot;arrow&quot;;a.textContent=&quot;↓&quot;;fl.appendChild(a)}
+});
+fl.querySelector(&quot;.node&quot;).click();
+
+var D=[[&quot;Sun&quot;,&quot;Full&quot;],[&quot;Mon&quot;,&quot;Incr.&quot;],[&quot;Tue&quot;,&quot;Incr.&quot;],[&quot;Wed&quot;,&quot;Incr.&quot;],[&quot;Thu&quot;,&quot;Incr.&quot;],[&quot;Fri&quot;,&quot;Incr.&quot;],[&quot;Sat&quot;,&quot;Incr.&quot;]];
+var dd=$(&quot;days&quot;);
+D.forEach(function(d,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;day&quot;+(i===0?&quot; full&quot;:&quot;&quot;);b.innerHTML=d[0]+&quot;&lt;small&gt;&quot;+d[1]+&quot;&lt;/small&gt;&quot;;
+  b.onclick=function(){
+    [].forEach.call(dd.children,function(n){n.classList.remove(&quot;sel&quot;)});b.classList.add(&quot;sel&quot;);
+    var msg;
+    if(i===0)msg=&quot;&lt;b&gt;Sunday: full backup&lt;/b&gt;The whole student database is copied to a new set of tapes. To restore Sunday&#x27;s data you need only this one tape set. The tapes then go to the off-site vault.&quot;;
+    else{
+      var need=&quot;Sunday full&quot;;for(var k=1;k&lt;=i;k++)need+=&quot; + &quot;+D[k][0]+&quot; incremental&quot;;
+      msg=&quot;&lt;b&gt;&quot;+d[0]+&quot;day: incremental backup&lt;/b&gt;Only records changed since the previous backup are written to tape, so it finishes quickly. To restore data as at &quot;+d[0]+&quot; you need: &quot;+need+&quot;.&quot;;
+    }
+    $(&quot;daysay&quot;).innerHTML=msg;
+  };
+  dd.appendChild(b);
+});
+dd.children[0].click();
+
+var E=[
+[&quot;One hard disk fails&quot;,&quot;The RAID array rebuilds the data onto a replacement disk, so users notice nothing. Tape is not needed.&quot;],
+[&quot;Several disks fail / server destroyed&quot;,&quot;RAID cannot cope. The latest full tape plus the incremental tapes are restored onto new disks, and the live system resumes.&quot;],
+[&quot;A clerk deletes results by mistake&quot;,&quot;Because the delete is instantly copied to the disks, RAID cannot help. The affected records are restored from the most recent tape that still holds them.&quot;],
+[&quot;Ransomware encrypts the disks&quot;,&quot;The online data is encrypted, but offline tapes in the vault are untouched. Disks are cleaned and the data is restored from tape.&quot;],
+[&quot;Fire in the computer room&quot;,&quot;Disks and the on-site tapes are lost. The off-site weekly full tape is used to rebuild the system at another location.&quot;]
+];
+var ev=$(&quot;evs&quot;);
+E.forEach(function(e){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;ev&quot;;b.textContent=e[0];
+  b.onclick=function(){
+    [].forEach.call(ev.children,function(n){n.classList.remove(&quot;sel&quot;)});b.classList.add(&quot;sel&quot;);
+    $(&quot;evsay&quot;).innerHTML=&quot;&lt;b&gt;&quot;+e[0]+&quot;&lt;/b&gt;&quot;+e[1];
+  };
+  ev.appendChild(b);
+});
+ev.children[0].click();
+
+var qs=[
+[&quot;Which medium holds the live student database?&quot;,[&quot;Magnetic tape&quot;,&quot;Hard disk drive (RAID)&quot;,&quot;Optical disc&quot;],1],
+[&quot;Why is tape suited to backups?&quot;,[&quot;Lowest cost per GB and can be stored offline&quot;,&quot;Fastest random access&quot;,&quot;Needs no drive&quot;],0],
+[&quot;To restore Wednesday&#x27;s data under the weekly policy, you need:&quot;,[&quot;Wednesday incremental only&quot;,&quot;Sunday full + Mon, Tue, Wed incrementals&quot;,&quot;Sunday full only&quot;],1],
+[&quot;Which protects best against fire in the computer room?&quot;,[&quot;RAID&quot;,&quot;Off-site tape copy&quot;,&quot;A second disk in the same rack&quot;],1]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s3" hidden><iframe title="Q4 Sequential vs direct" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q4 – Sequential vs Direct Access | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font:600 .92rem Arial,sans-serif;background:var(--card)}
+.tab[aria-selected=true]{background:var(--b);border-color:var(--b);color:#fff}
+.cols{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--b);border-radius:8px;padding:12px 14px;font-size:.94rem}
+.box.d{border-top-color:var(--a)}
+.box h3{margin:0 0 6px;font:700 1.05rem &quot;Trebuchet MS&quot;,Arial,sans-serif}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Arial,sans-serif}
+.lbl{font-weight:700;font-size:.9rem;margin:10px 0 4px}
+.strip{display:flex;gap:3px;flex-wrap:wrap}
+.blk{width:26px;height:26px;border:1px solid var(--line);border-radius:3px;font-size:.68rem;display:flex;align-items:center;justify-content:center;color:var(--mute)}
+.blk.pass{background:var(--b);color:#fff;border-color:var(--b)}
+.blk.dpass{background:var(--a);color:#fff;border-color:var(--a)}
+.blk.tgt{outline:3px solid var(--ok);outline-offset:1px;font-weight:700;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+input[type=range]{width:220px;max-width:100%}
+input[type=number]{width:90px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font-size:1rem}
+.res{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:10px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:.92rem;min-height:56px}
+.stat b{font-size:1.05rem}
+.note{font-size:.8rem;color:var(--mute);margin-top:8px}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+@media (prefers-color-scheme:dark){.btn,.tab[aria-selected=true]{color:#0f1720}}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+table.tb{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.9rem}
+.tb th,.tb td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tb th{background:var(--a);color:#fff}
+@media (prefers-color-scheme:dark){.tb th{color:#0f1720}}
+.scroll{overflow-x:auto}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media print{.btn,#quiz,#score,.tabs{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;BPT-109 Assignment-2 – Question 4&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Analyzing (Analysis) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keyword:&lt;/b&gt; Distinguish&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Distinguish between sequential access devices (e.g., magnetic tape) and direct access devices (e.g., magnetic disk, optical disk) in terms of data retrieval method, access time, typical applications and cost per unit of storage.&lt;/div&gt;
+
+&lt;h2&gt;1. Side-by-side distinction&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Choose a criterion.&lt;/p&gt;
+&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;cols&quot; id=&quot;cmp&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;2. Try it: retrieving one record&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Pick the position of the record you want (1–40) and see how each device reaches it.&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;label for=&quot;pos&quot;&gt;&lt;b&gt;Record number:&lt;/b&gt;&lt;/label&gt;
+    &lt;input type=&quot;range&quot; id=&quot;pos&quot; min=&quot;1&quot; max=&quot;40&quot; value=&quot;30&quot;&gt;
+    &lt;b id=&quot;posv&quot;&gt;30&lt;/b&gt;
+    &lt;button class=&quot;btn&quot; id=&quot;go&quot;&gt;Retrieve&lt;/button&gt;
+    &lt;button class=&quot;btn alt&quot; id=&quot;clr&quot;&gt;Reset&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Magnetic tape (sequential): reads past every block before the target&lt;/div&gt;
+  &lt;div class=&quot;strip&quot; id=&quot;tape&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Magnetic / optical disk (direct): jumps straight to the block&lt;/div&gt;
+  &lt;div class=&quot;strip&quot; id=&quot;disk&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;res&quot;&gt;
+    &lt;div class=&quot;stat&quot; id=&quot;tres&quot;&gt;Tape: waiting&lt;/div&gt;
+    &lt;div class=&quot;stat&quot; id=&quot;dres&quot;&gt;Disk: waiting&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;note&quot;&gt;Times are illustrative (tape ≈ 0.5 s per block passed; disk ≈ 10 ms seek) to show the pattern, not real drive specifications.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;3. Try it: cost of storing data&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Enter how much data you need to store (in TB).&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;&lt;label for=&quot;tb&quot;&gt;&lt;b&gt;Data size (TB):&lt;/b&gt;&lt;/label&gt;&lt;input type=&quot;number&quot; id=&quot;tb&quot; min=&quot;1&quot; value=&quot;100&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;res&quot; id=&quot;cost&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;note&quot;&gt;Per-TB prices are rough, illustrative figures only. Real prices vary by year, capacity and vendor, but the order (tape cheapest, hard disk in the middle, optical dearest) is the usual pattern.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;4. Summary table&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tb&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Basis&lt;/th&gt;&lt;th&gt;Sequential (magnetic tape)&lt;/th&gt;&lt;th&gt;Direct (magnetic disk, optical disk)&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Data retrieval&lt;/td&gt;&lt;td&gt;In order, from the start of the tape&lt;/td&gt;&lt;td&gt;Straight to the address; no need to read earlier data&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Access time&lt;/td&gt;&lt;td&gt;Long and varies with position&lt;/td&gt;&lt;td&gt;Short and nearly the same for any record&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Typical applications&lt;/td&gt;&lt;td&gt;Backups, archives, batch payroll&lt;/td&gt;&lt;td&gt;Databases, operating systems, files, media distribution&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cost per unit of storage&lt;/td&gt;&lt;td&gt;Lowest&lt;/td&gt;&lt;td&gt;Higher (HDD moderate, optical per-disc capacity is small)&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043), BPT-109 Assignment-2.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function $(x){return document.getElementById(x)}
+var C=[
+[&quot;Data retrieval method&quot;,
+ &quot;Data is read in the order it was stored. To reach a record the drive must wind past all the records before it. Tape is the example.&quot;,
+ &quot;The read/write head moves straight to the address of the record (track and sector on a disk). Earlier data is skipped. Magnetic and optical disks work this way.&quot;],
+[&quot;Access time&quot;,
+ &quot;Long and variable. The nearer the record is to the start, the quicker it is found; a record at the end needs the whole tape wound through (seconds to minutes).&quot;,
+ &quot;Short and almost constant: milliseconds for a hard disk, somewhat slower for an optical disk, whatever the position of the record.&quot;],
+[&quot;Typical applications&quot;,
+ &quot;Backups, long-term archives, and batch jobs that process every record in order, such as payroll or monthly billing.&quot;,
+ &quot;Online and interactive work: databases, operating system files, student or bank records looked up on demand, and optical discs for software, movies and music.&quot;],
+[&quot;Cost per unit of storage&quot;,
+ &quot;Lowest cost per GB, and cartridges can be stored offline for years, so it suits very large volumes.&quot;,
+ &quot;Higher cost per GB. Hard disks are moderate; optical discs are cheap per disc but have small capacity, so large volumes cost more.&quot;]
+];
+var tabs=$(&quot;tabs&quot;),cmp=$(&quot;cmp&quot;);
+function show(i){
+  [].forEach.call(tabs.children,function(t,j){t.setAttribute(&quot;aria-selected&quot;,j===i)});
+  cmp.innerHTML=&quot;&lt;div class=&#x27;box&#x27;&gt;&lt;h3&gt;Sequential access&lt;/h3&gt;&quot;+C[i][1]+&quot;&lt;/div&gt;&lt;div class=&#x27;box d&#x27;&gt;&lt;h3&gt;Direct access&lt;/h3&gt;&quot;+C[i][2]+&quot;&lt;/div&gt;&quot;;
+}
+C.forEach(function(c,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.setAttribute(&quot;role&quot;,&quot;tab&quot;);b.textContent=c[0];
+  b.onclick=function(){show(i)};tabs.appendChild(b);
+});
+show(0);
+
+var N=40,tape=$(&quot;tape&quot;),disk=$(&quot;disk&quot;),timer=null;
+function mk(el){el.innerHTML=&quot;&quot;;for(var i=1;i&lt;=N;i++){var d=document.createElement(&quot;div&quot;);d.className=&quot;blk&quot;;d.textContent=i;el.appendChild(d)}}
+function reset(){
+  if(timer){clearInterval(timer);timer=null}
+  mk(tape);mk(disk);
+  var t=+$(&quot;pos&quot;).value;
+  tape.children[t-1].classList.add(&quot;tgt&quot;);disk.children[t-1].classList.add(&quot;tgt&quot;);
+  $(&quot;tres&quot;).textContent=&quot;Tape: waiting&quot;;$(&quot;dres&quot;).textContent=&quot;Disk: waiting&quot;;
+}
+$(&quot;pos&quot;).oninput=function(){$(&quot;posv&quot;).textContent=this.value;reset()};
+$(&quot;clr&quot;).onclick=reset;
+$(&quot;go&quot;).onclick=function(){
+  reset();
+  var t=+$(&quot;pos&quot;).value,k=0;
+  var dsec=0.01;
+  disk.children[t-1].classList.add(&quot;dpass&quot;);
+  $(&quot;dres&quot;).innerHTML=&quot;&lt;b&gt;Disk: 1 jump&lt;/b&gt;&lt;br&gt;≈ 10 ms (direct seek to block &quot;+t+&quot;)&quot;;
+  timer=setInterval(function(){
+    tape.children[k].classList.add(&quot;pass&quot;);k++;
+    $(&quot;tres&quot;).innerHTML=&quot;&lt;b&gt;Tape: &quot;+k+&quot; block&quot;+(k&gt;1?&quot;s&quot;:&quot;&quot;)+&quot; read&lt;/b&gt;&lt;br&gt;≈ &quot;+(k*0.5).toFixed(1)+&quot; s so far&quot;;
+    if(k&gt;=t){clearInterval(timer);timer=null;
+      $(&quot;tres&quot;).innerHTML=&quot;&lt;b&gt;Tape: &quot;+t+&quot; blocks read&lt;/b&gt;&lt;br&gt;≈ &quot;+(t*0.5).toFixed(1)+&quot; s to reach block &quot;+t;}
+  },90);
+};
+reset();
+
+var P=[[&quot;Magnetic tape&quot;,6],[&quot;Hard disk (magnetic)&quot;,20],[&quot;Optical disc (Blu-ray)&quot;,60]];
+function cost(){
+  var v=Math.max(1,+$(&quot;tb&quot;).value||1),h=&quot;&quot;;
+  P.forEach(function(p){h+=&quot;&lt;div class=&#x27;stat&#x27;&gt;&lt;b&gt;&quot;+p[0]+&quot;&lt;/b&gt;&lt;br&gt;≈ $&quot;+(p[1]*v).toLocaleString()+&quot; for &quot;+v+&quot; TB&lt;br&gt;(about $&quot;+p[1]+&quot; per TB)&lt;/div&gt;&quot;});
+  $(&quot;cost&quot;).innerHTML=h;
+}
+$(&quot;tb&quot;).oninput=cost;cost();
+
+var qs=[
+[&quot;A record is stored at position 5000 on a tape. How is it retrieved?&quot;,[&quot;The head jumps straight to it&quot;,&quot;All earlier records are passed first&quot;,&quot;It is copied to RAM first&quot;],1],
+[&quot;Which device has near-constant access time for any record?&quot;,[&quot;Magnetic disk&quot;,&quot;Magnetic tape&quot;,&quot;Both equally&quot;],0],
+[&quot;Which is the best use of magnetic tape?&quot;,[&quot;Online student lookup&quot;,&quot;Long-term archive backup&quot;,&quot;Running the operating system&quot;],1],
+[&quot;Which has the lowest cost per GB?&quot;,[&quot;Magnetic tape&quot;,&quot;Hard disk&quot;,&quot;Optical disc&quot;],0]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s4" hidden><iframe title="Q5 RAM vs ROM" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q5 – RAM vs ROM | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font:600 .92rem Arial,sans-serif;background:var(--card)}
+.tab[aria-selected=true]{background:var(--b);border-color:var(--b);color:#fff}
+table.tb{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.9rem}
+.tb th,.tb td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.tb th{background:var(--a);color:#fff}
+.tb td:first-child{font-weight:700;white-space:nowrap}
+.tb tr.grp td{background:var(--bg);color:var(--mute);font-weight:700;font-size:.8rem}
+.scroll{overflow-x:auto}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Arial,sans-serif}
+.cells{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:10px 0}
+.cell{border:2px solid var(--line);border-radius:6px;padding:8px;text-align:center;font-size:.85rem;transition:all .25s}
+.cell span{display:block;font:700 1.1rem &quot;Courier New&quot;,monospace;margin-top:2px}
+.cell.keep{border-color:var(--ok)}
+.cell.lost{border-color:var(--bad);opacity:.6}
+.pw{font-weight:700;margin-right:10px}
+.say{border-left:4px solid var(--b);background:rgba(194,65,12,.08);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.95rem;margin-top:10px;min-height:78px}
+.say b{display:block;margin-bottom:2px}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.stp{all:unset;cursor:pointer;flex:1 1 110px;text-align:center;padding:8px 4px;border:2px solid var(--line);border-radius:6px;font:600 .8rem Arial,sans-serif;background:var(--card)}
+.stp.sel{background:var(--a);border-color:var(--a);color:#fff}
+.stp.rom{border-bottom-color:var(--ok)}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+@media (prefers-color-scheme:dark){.btn,.tab[aria-selected=true],.tb th,.stp.sel{color:#0f1720}}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.stp:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media print{.btn,#quiz,#score,.tabs,.steps{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;BPT-109 Assignment-2 – Question 5&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Analyzing (Analysis) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keyword:&lt;/b&gt; Compare&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Compare RAM (SRAM and DRAM) with ROM (PROM, EPROM and EEPROM) in terms of volatility, speed, cost, read/write capability and their respective roles during system boot-up and program execution.&lt;/div&gt;
+
+&lt;h2&gt;1. Comparison table&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Choose a criterion to focus on it, or show all.&lt;/p&gt;
+&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tb&quot; id=&quot;tbl&quot;&gt;&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;2. Try it: cut the power&lt;/h2&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;span class=&quot;pw&quot; id=&quot;pw&quot;&gt;Power: ON&lt;/span&gt;
+  &lt;button class=&quot;btn&quot; id=&quot;tog&quot;&gt;Switch power off&lt;/button&gt;
+  &lt;div class=&quot;cells&quot; id=&quot;cells&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;say&quot; id=&quot;vsay&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;3. Try it: boot-up to program execution&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Tap each stage. Green underline marks stages where ROM does the work.&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;steps&quot; id=&quot;steps&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;say&quot; id=&quot;bsay&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043), BPT-109 Assignment-2.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function $(x){return document.getElementById(x)}
+var H=[&quot;Type&quot;,&quot;Volatility&quot;,&quot;Speed&quot;,&quot;Cost&quot;,&quot;Read / write capability&quot;,&quot;Role in boot-up and execution&quot;];
+var R=[
+[&quot;RAM&quot;],
+[&quot;SRAM&quot;,&quot;Volatile&quot;,&quot;Fastest: no refresh needed&quot;,&quot;Highest cost per bit (about 6 transistors per cell)&quot;,&quot;Read and write freely&quot;,&quot;Cache memory next to the CPU during execution; not used for boot-up&quot;],
+[&quot;DRAM&quot;,&quot;Volatile&quot;,&quot;Fast, but slower than SRAM (needs periodic refresh)&quot;,&quot;Low cost per bit (1 transistor + capacitor), so large capacities are affordable&quot;,&quot;Read and write freely&quot;,&quot;Main memory: the OS and running programs are loaded here and executed from here&quot;],
+[&quot;ROM&quot;],
+[&quot;PROM&quot;,&quot;Non-volatile&quot;,&quot;Fast reads; programming is a one-time slow step&quot;,&quot;Cheap, but each chip can be programmed only once&quot;,&quot;Programmed once by the user, then read-only&quot;,&quot;Holds fixed boot code or firmware that never changes&quot;],
+[&quot;EPROM&quot;,&quot;Non-volatile&quot;,&quot;Fast reads; erasing (UV light) and rewriting are slow&quot;,&quot;Moderate; costlier because of the quartz window&quot;,&quot;Read normally; erased by UV light and reprogrammed outside the circuit&quot;,&quot;Holds boot code that may need updating, mainly in older systems&quot;],
+[&quot;EEPROM&quot;,&quot;Non-volatile&quot;,&quot;Fast reads; writes are slow and wear out after many cycles&quot;,&quot;Higher cost per bit than PROM/EPROM&quot;,&quot;Erased and rewritten electrically, byte by byte, in the circuit&quot;,&quot;Stores BIOS/UEFI firmware and settings that can be updated&quot;]
+];
+var tabs=$(&quot;tabs&quot;),tbl=$(&quot;tbl&quot;),cur=0;
+function draw(){
+  [].forEach.call(tabs.children,function(t,j){t.setAttribute(&quot;aria-selected&quot;,j===cur)});
+  var cols=cur===0?[1,2,3,4,5]:[cur];
+  var h=&quot;&lt;tr&gt;&lt;th&gt;&quot;+H[0]+&quot;&lt;/th&gt;&quot;+cols.map(function(c){return &quot;&lt;th&gt;&quot;+H[c]+&quot;&lt;/th&gt;&quot;}).join(&quot;&quot;)+&quot;&lt;/tr&gt;&quot;;
+  R.forEach(function(r){
+    if(r.length===1)h+=&quot;&lt;tr class=&#x27;grp&#x27;&gt;&lt;td colspan=&#x27;&quot;+(cols.length+1)+&quot;&#x27;&gt;&quot;+(r[0]===&quot;RAM&quot;?&quot;RAM (volatile, read/write main memory)&quot;:&quot;ROM (non-volatile, read-mostly memory)&quot;)+&quot;&lt;/td&gt;&lt;/tr&gt;&quot;;
+    else h+=&quot;&lt;tr&gt;&lt;td&gt;&quot;+r[0]+&quot;&lt;/td&gt;&quot;+cols.map(function(c){return &quot;&lt;td&gt;&quot;+r[c]+&quot;&lt;/td&gt;&quot;}).join(&quot;&quot;)+&quot;&lt;/tr&gt;&quot;;
+  });
+  tbl.innerHTML=h;
+}
+[&quot;All criteria&quot;,&quot;Volatility&quot;,&quot;Speed&quot;,&quot;Cost&quot;,&quot;Read/write&quot;,&quot;Boot-up &amp; execution role&quot;].forEach(function(n,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.setAttribute(&quot;role&quot;,&quot;tab&quot;);b.textContent=n;
+  b.onclick=function(){cur=i;draw()};tabs.appendChild(b);
+});
+draw();
+
+var M=[[&quot;SRAM&quot;,true],[&quot;DRAM&quot;,true],[&quot;PROM&quot;,false],[&quot;EPROM&quot;,false],[&quot;EEPROM&quot;,false]],on=true;
+function cells(){
+  $(&quot;cells&quot;).innerHTML=M.map(function(m){
+    var keep=on||!m[1];
+    return &quot;&lt;div class=&#x27;cell &quot;+(on?&quot;&quot;:(keep?&quot;keep&quot;:&quot;lost&quot;))+&quot;&#x27;&gt;&quot;+m[0]+&quot;&lt;span&gt;&quot;+(keep?&quot;0xA5&quot;:&quot;----&quot;)+&quot;&lt;/span&gt;&quot;+(on?&quot;&quot;:(keep?&quot;data kept&quot;:&quot;data lost&quot;))+&quot;&lt;/div&gt;&quot;;
+  }).join(&quot;&quot;);
+  $(&quot;pw&quot;).textContent=&quot;Power: &quot;+(on?&quot;ON&quot;:&quot;OFF&quot;);
+  $(&quot;tog&quot;).textContent=on?&quot;Switch power off&quot;:&quot;Switch power on&quot;;
+  $(&quot;vsay&quot;).innerHTML=on?&quot;&lt;b&gt;Power is on&lt;/b&gt;Every cell holds the value 0xA5. Switch the power off to see which memories keep it.&quot;:&quot;&lt;b&gt;Power is off&lt;/b&gt;SRAM and DRAM are volatile: they need power (DRAM also needs refresh) to hold their bits, so the contents vanish. PROM, EPROM and EEPROM are non-volatile and still hold the data, which is why firmware lives in ROM.&quot;;
+}
+$(&quot;tog&quot;).onclick=function(){on=!on;cells()};
+cells();
+
+var B=[
+[&quot;1. Power on&quot;,false,&quot;Power on&quot;,&quot;The CPU starts with the PC pointing to a fixed address in ROM. RAM is empty at this moment because it lost its contents when power was off.&quot;],
+[&quot;2. Firmware runs&quot;,true,&quot;ROM (EEPROM/flash) runs firmware&quot;,&quot;The BIOS/UEFI stored in non-volatile ROM executes first. It runs the power-on self-test (POST) and checks RAM, CPU and devices.&quot;],
+[&quot;3. Bootloader loads&quot;,true,&quot;ROM finds the bootloader&quot;,&quot;Firmware locates the boot device and copies the bootloader into RAM. This is the hand-over from ROM to RAM.&quot;],
+[&quot;4. OS in RAM&quot;,false,&quot;DRAM holds the OS&quot;,&quot;The bootloader loads the operating system kernel into DRAM. From now on the OS runs from RAM because RAM is fast and writable.&quot;],
+[&quot;5. Program runs&quot;,false,&quot;DRAM + SRAM cache&quot;,&quot;Programs are loaded into DRAM. The CPU executes them, with SRAM cache holding the most-used data and instructions for speed. Results are written back to RAM, and RAM is cleared at shutdown.&quot;]
+];
+var st=$(&quot;steps&quot;);
+B.forEach(function(s){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;stp&quot;+(s[1]?&quot; rom&quot;:&quot;&quot;);b.textContent=s[0];
+  b.onclick=function(){
+    [].forEach.call(st.children,function(n){n.classList.remove(&quot;sel&quot;)});b.classList.add(&quot;sel&quot;);
+    $(&quot;bsay&quot;).innerHTML=&quot;&lt;b&gt;&quot;+s[2]+&quot;&lt;/b&gt;&quot;+s[3];
+  };
+  st.appendChild(b);
+});
+st.children[0].click();
+
+var qs=[
+[&quot;Which memory is fastest but most expensive per bit?&quot;,[&quot;DRAM&quot;,&quot;SRAM&quot;,&quot;EEPROM&quot;],1],
+[&quot;Which ROM type can be erased electrically, byte by byte, in the circuit?&quot;,[&quot;PROM&quot;,&quot;EPROM&quot;,&quot;EEPROM&quot;],2],
+[&quot;What runs first at power-on?&quot;,[&quot;Firmware in ROM&quot;,&quot;The OS in DRAM&quot;,&quot;Programs in cache&quot;],0],
+[&quot;Why is DRAM used as main memory instead of SRAM?&quot;,[&quot;It is non-volatile&quot;,&quot;It is cheaper per bit, allowing large capacity&quot;,&quot;It needs no refresh&quot;],1]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s5" hidden><iframe title="Q6 Archival storage" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q6 – Archival Storage Trade-offs | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.verdict{background:var(--card);border:2px solid var(--ok);border-radius:8px;padding:14px 16px;font-size:.98rem}
+.verdict b{font-family:&quot;Trebuchet MS&quot;,Arial,sans-serif}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font:600 .92rem Arial,sans-serif;background:var(--card)}
+.tab[aria-selected=true]{background:var(--b);border-color:var(--b);color:#fff}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:8px;padding:12px 14px;font-size:.93rem}
+.box h3{margin:0 0 4px;font:700 1rem &quot;Trebuchet MS&quot;,Arial,sans-serif}
+.box .sc{font:700 .85rem Arial,sans-serif;color:var(--mute);margin-bottom:4px}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Arial,sans-serif}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.sl{display:grid;grid-template-columns:150px 1fr 24px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+input[type=range]{width:100%}
+.res{margin-top:14px}
+.bar{display:grid;grid-template-columns:130px 1fr 44px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.track{background:var(--bg);border:1px solid var(--line);border-radius:5px;height:22px;overflow:hidden}
+.fill{height:100%;background:var(--a);transition:width .3s}
+.fill.win{background:var(--ok)}
+.say{border-left:4px solid var(--b);background:rgba(194,65,12,.08);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.95rem;margin-top:10px}
+table.tb{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.88rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}
+.tb th{background:var(--a);color:#fff}
+.scroll{overflow-x:auto}
+.note{font-size:.8rem;color:var(--mute);margin-top:8px;font-family:Arial,sans-serif}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+@media (prefers-color-scheme:dark){.btn,.tab[aria-selected=true],.tb th{color:#0f1720}}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:520px){.sl{grid-template-columns:110px 1fr 20px}.bar{grid-template-columns:90px 1fr 38px}}
+@media print{.btn,#quiz,#score,.tabs,.pre{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;BPT-109 Assignment-2 – Question 6&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Evaluating (Evaluation) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keywords:&lt;/b&gt; Assess, Justify&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Assess whether a magnetic tape library, a hard-disk-based mass storage array (RAID/NAS) or optical discs (CD/DVD/Blu-ray) is the most suitable medium for long-term archiving of institutional records, justifying your selection based on storage capacity, cost per GB, durability and data retrieval time.&lt;/div&gt;
+
+&lt;h2&gt;Verdict&lt;/h2&gt;
+&lt;div class=&quot;verdict&quot;&gt;&lt;b&gt;A magnetic tape library is the most suitable medium&lt;/b&gt; for long-term archiving of institutional records. It scores best on capacity and cost per GB, is durable when stored properly, and its main weakness (slower retrieval) matters little for records that are rarely accessed. A hard-disk array is better only if records must be retrieved often; optical discs suit small collections but do not scale.&lt;/div&gt;
+
+&lt;h2&gt;1. Assessment by criterion&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Choose a criterion. Scores are out of 5 (5 = best).&lt;/p&gt;
+&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;cols&quot; id=&quot;crit&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;note&quot;&gt;Figures are typical, approximate values and vary by product and year.&lt;/div&gt;
+
+&lt;h2&gt;2. Test the decision: weighted scoring&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Change how much each criterion matters to you and watch the ranking. Tap a scenario or move the sliders.&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;pre&quot; id=&quot;pre&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;sliders&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;res&quot; id=&quot;res&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;say&quot; id=&quot;why&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;3. Summary table&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tb&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Criterion&lt;/th&gt;&lt;th&gt;Tape library&lt;/th&gt;&lt;th&gt;HDD array (RAID/NAS)&lt;/th&gt;&lt;th&gt;Optical discs&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Capacity&lt;/td&gt;&lt;td&gt;Very high (tens of TB per cartridge, PB per library)&lt;/td&gt;&lt;td&gt;High, but needs more racks, power and cooling&lt;/td&gt;&lt;td&gt;Low (about 25 to 128 GB per disc)&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cost per GB&lt;/td&gt;&lt;td&gt;Lowest, especially at scale&lt;/td&gt;&lt;td&gt;Moderate to high once power and replacement are counted&lt;/td&gt;&lt;td&gt;Highest overall once handling and storage space are counted&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Durability&lt;/td&gt;&lt;td&gt;Good: about 30 years if kept cool and dry; read offline&lt;/td&gt;&lt;td&gt;Weak: drives last about 3 to 5 years; needs ongoing migration&lt;/td&gt;&lt;td&gt;Good for quality Blu-ray/archival discs; CD-R/DVD-R dyes may fade&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Retrieval time&lt;/td&gt;&lt;td&gt;Slow: seconds to minutes (robot mount, wind to position)&lt;/td&gt;&lt;td&gt;Fastest: milliseconds, always online&lt;/td&gt;&lt;td&gt;Moderate: manual or jukebox loading, then fast reads&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;4. Risks and how to manage them&lt;/h2&gt;
+&lt;div class=&quot;cols&quot;&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;h3&gt;Tape&lt;/h3&gt;Keep two copies (one off-site), store in a controlled environment, and migrate to new tape generations every few years because drives support only a few generations back.&lt;/div&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;h3&gt;Mixed approach&lt;/h3&gt;Keep a small HDD tier or index for records that are requested often, with tape as the main long-term copy. Optical discs can hold a small set of permanent records such as degree certificates.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043), BPT-109 Assignment-2.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function $(x){return document.getElementById(x)}
+var M=[&quot;Tape library&quot;,&quot;HDD array&quot;,&quot;Optical discs&quot;];
+var K=[&quot;Storage capacity&quot;,&quot;Cost per GB&quot;,&quot;Durability&quot;,&quot;Retrieval time&quot;];
+var S=[[5,4,1],[5,3,2],[4,2,4],[2,5,3]];
+var T=[
+[&quot;Tape: tens of TB per cartridge (for example 18 TB native for LTO-9) and libraries scale to petabytes.&quot;,&quot;HDD array: scales well but every added TB needs more drives, racks, power and cooling.&quot;,&quot;Optical: about 25 GB (Blu-ray) to 128 GB (BDXL) per disc, so large archives need thousands of discs.&quot;],
+[&quot;Tape: lowest cost per GB; cartridges sit idle on a shelf using no power.&quot;,&quot;HDD array: cheap to buy per GB but costs power, cooling and drive replacement over the years.&quot;,&quot;Optical: cheap per disc but small capacity, plus labour, shelving and verification make it costly per GB.&quot;],
+[&quot;Tape: rated about 30 years in cool, dry storage; offline copies are safe from ransomware.&quot;,&quot;HDD array: moving parts, typical drive life 3 to 5 years; data must be migrated and is online to attacks.&quot;,&quot;Optical: good life for archival-grade Blu-ray; low-quality CD-R/DVD-R can degrade; scratches damage data.&quot;],
+[&quot;Tape: slowest; a robot loads the cartridge and the tape winds to the data (seconds to minutes).&quot;,&quot;HDD array: fastest; always online, direct access in milliseconds.&quot;,&quot;Optical: moderate; disc must be loaded by hand or a jukebox, then reads are direct.&quot;]
+];
+var tabs=$(&quot;tabs&quot;),crit=$(&quot;crit&quot;);
+function show(i){
+  [].forEach.call(tabs.children,function(t,j){t.setAttribute(&quot;aria-selected&quot;,j===i)});
+  crit.innerHTML=M.map(function(m,k){return &quot;&lt;div class=&#x27;box&#x27;&gt;&lt;h3&gt;&quot;+m+&quot;&lt;/h3&gt;&lt;div class=&#x27;sc&#x27;&gt;Score: &quot;+S[i][k]+&quot; / 5&lt;/div&gt;&quot;+T[i][k].split(&quot;: &quot;)[1]+&quot;&lt;/div&gt;&quot;}).join(&quot;&quot;);
+}
+K.forEach(function(k,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.setAttribute(&quot;role&quot;,&quot;tab&quot;);b.textContent=k;
+  b.onclick=function(){show(i)};tabs.appendChild(b);
+});
+show(0);
+
+var W=[3,3,3,2];
+var P=[[&quot;Rarely accessed archive&quot;,[3,3,3,2]],[&quot;Frequently accessed records&quot;,[2,2,2,5]],[&quot;Longevity above all&quot;,[2,2,5,1]]];
+var sl=$(&quot;sliders&quot;);
+K.forEach(function(k,i){
+  var d=document.createElement(&quot;div&quot;);d.className=&quot;sl&quot;;
+  d.innerHTML=&quot;&lt;label for=&#x27;w&quot;+i+&quot;&#x27;&gt;&quot;+k+&quot;&lt;/label&gt;&lt;input type=&#x27;range&#x27; id=&#x27;w&quot;+i+&quot;&#x27; min=&#x27;0&#x27; max=&#x27;5&#x27; value=&#x27;&quot;+W[i]+&quot;&#x27;&gt;&lt;b id=&#x27;v&quot;+i+&quot;&#x27;&gt;&quot;+W[i]+&quot;&lt;/b&gt;&quot;;
+  sl.appendChild(d);
+  d.querySelector(&quot;input&quot;).oninput=function(){W[i]=+this.value;$(&quot;v&quot;+i).textContent=this.value;calc()};
+});
+P.forEach(function(p){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.textContent=p[0];
+  b.onclick=function(){W=p[1].slice();W.forEach(function(w,i){$(&quot;w&quot;+i).value=w;$(&quot;v&quot;+i).textContent=w});calc()};
+  $(&quot;pre&quot;).appendChild(b);
+});
+function calc(){
+  var tot=M.map(function(m,k){var t=0;for(var i=0;i&lt;4;i++)t+=W[i]*S[i][k];return t});
+  var wsum=W.reduce(function(a,b){return a+b},0);
+  if(!wsum){$(&quot;res&quot;).innerHTML=&quot;&quot;;$(&quot;why&quot;).textContent=&quot;Give at least one criterion a weight above zero.&quot;;return}
+  var max=wsum*5,best=Math.max.apply(null,tot),winners=[];
+  tot.forEach(function(t,k){if(t===best)winners.push(M[k])});
+  $(&quot;res&quot;).innerHTML=M.map(function(m,k){
+    var pct=Math.round(tot[k]/max*100);
+    return &quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;&quot;+m+&quot;&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill&quot;+(tot[k]===best?&quot; win&quot;:&quot;&quot;)+&quot;&#x27; style=&#x27;width:&quot;+pct+&quot;%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;b&gt;&quot;+tot[k]+&quot;&lt;/b&gt;&lt;/div&gt;&quot;;
+  }).join(&quot;&quot;);
+  var msg=&quot;&lt;b&gt;Top choice: &quot;+winners.join(&quot; and &quot;)+&quot;.&lt;/b&gt; &quot;;
+  if(winners.length===1&amp;&amp;winners[0]===M[0])msg+=&quot;When capacity, cost and durability matter more than speed, tape wins. This is the usual situation for institutional archives.&quot;;
+  else if(winners.length===1&amp;&amp;winners[0]===M[1])msg+=&quot;When quick retrieval carries most of the weight, the always-online HDD array overtakes tape, but it costs more to keep for decades.&quot;;
+  else if(winners.length===1)msg+=&quot;Optical discs lead only when almost nothing but durability counts and the data is small.&quot;;
+  else msg+=&quot;These options are tied at these weights.&quot;;
+  $(&quot;why&quot;).innerHTML=msg+&quot; (Weighted score = sum of weight × score.)&quot;;
+}
+calc();
+
+var qs=[
+[&quot;Which medium has the lowest cost per GB for large archives?&quot;,[&quot;Magnetic tape&quot;,&quot;HDD array&quot;,&quot;Blu-ray discs&quot;],0],
+[&quot;Which is the main weakness of tape for archiving?&quot;,[&quot;Slow retrieval&quot;,&quot;Tiny capacity&quot;,&quot;Cannot be stored offline&quot;],0],
+[&quot;Why is an HDD array a poor long-term archive?&quot;,[&quot;It cannot store large data&quot;,&quot;Short drive life, power cost and ongoing migration&quot;,&quot;It has no random access&quot;],1],
+[&quot;If records were needed instantly every day, which would score best?&quot;,[&quot;Tape library&quot;,&quot;Optical discs&quot;,&quot;HDD array&quot;],2]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s6" hidden><iframe title="Q7 CPU performance" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q7 – CPU Performance Factors | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.verdict{background:var(--card);border:2px solid var(--ok);border-radius:8px;padding:14px 16px;font-size:.98rem}
+.verdict b{font-family:&quot;Trebuchet MS&quot;,Arial,sans-serif}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font:600 .92rem Arial,sans-serif;background:var(--card)}
+.tab[aria-selected=true]{background:var(--b);border-color:var(--b);color:#fff}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:.95rem}
+.panel h3{margin:0 0 6px;font:700 1.05rem &quot;Trebuchet MS&quot;,Arial,sans-serif;color:var(--a)}
+.panel p{margin:6px 0}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Arial,sans-serif}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lbl{font-weight:700;font-size:.88rem;margin:10px 0 4px}
+.sl{display:grid;grid-template-columns:140px 1fr 70px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+input[type=range]{width:100%}
+.res{margin-top:14px}
+.bar{display:grid;grid-template-columns:110px 1fr 56px;gap:8px;align-items:center;margin:6px 0;font-size:.92rem}
+.track{background:var(--bg);border:1px solid var(--line);border-radius:5px;height:22px;overflow:hidden}
+.fill{height:100%;background:var(--a);transition:width .3s}
+.fill.base{background:var(--mute)}
+.fac{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-top:10px}
+.stat{border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:.88rem}
+.stat b{font-size:1.05rem}
+.stat.up b{color:var(--ok)}.stat.dn b{color:var(--bad)}
+.say{border-left:4px solid var(--b);background:rgba(194,65,12,.08);padding:10px 12px;border-radius:0 6px 6px 0;font-size:.95rem;margin-top:10px}
+.note{font-size:.8rem;color:var(--mute);margin-top:8px;font-family:Arial,sans-serif}
+table.tb{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.88rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}
+.tb th{background:var(--a);color:#fff}
+.scroll{overflow-x:auto}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+@media (prefers-color-scheme:dark){.btn,.tab[aria-selected=true],.tb th{color:#0f1720}}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:520px){.sl{grid-template-columns:100px 1fr 60px}.bar{grid-template-columns:80px 1fr 48px}}
+@media print{.btn,#quiz,#score,.tabs,.pre{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;BPT-109 Assignment-2 – Question 7&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Evaluating (Evaluation) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keyword:&lt;/b&gt; Critique&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Critique the statement that &quot;increasing the CPU clock speed alone is the best way to improve computer performance&quot;, by considering the roles of cache memory size, word length, number of cores and main memory capacity.&lt;/div&gt;
+
+&lt;h2&gt;Verdict&lt;/h2&gt;
+&lt;div class=&quot;verdict&quot;&gt;&lt;b&gt;The statement is an oversimplification.&lt;/b&gt; Performance depends on how much useful work is done per second, not just on how many cycles tick per second. A faster clock helps only when the CPU is the bottleneck. If the CPU is waiting for data (small cache), working on too little data per step (short word length), using one core for a parallel job, or swapping to disk (too little RAM), a higher clock gives little gain. Power and heat limits also make clock increases costly. A balanced system is the best way to improve performance.&lt;/div&gt;
+
+&lt;h2&gt;1. Critique, factor by factor&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Choose a factor.&lt;/p&gt;
+&lt;div class=&quot;tabs&quot; role=&quot;tablist&quot; id=&quot;tabs&quot;&gt;&lt;/div&gt;
+&lt;div class=&quot;panel&quot; id=&quot;panel&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+&lt;h2&gt;2. Test the statement yourself&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;The baseline is 3.0 GHz, 4 cores, 4 MB cache, 8 GB RAM, 64-bit (index = 100 for the chosen workload). Raise only the clock and see how little the index moves, then upgrade the other factors.&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Workload&lt;/div&gt;
+  &lt;div class=&quot;pre&quot; id=&quot;wl&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;lbl&quot;&gt;Quick scenarios&lt;/div&gt;
+  &lt;div class=&quot;pre&quot; id=&quot;pre&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;sl&quot;&gt;&lt;label for=&quot;clk&quot;&gt;Clock speed&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;clk&quot; min=&quot;2&quot; max=&quot;6&quot; step=&quot;0.5&quot; value=&quot;3&quot;&gt;&lt;b id=&quot;clkv&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;sl&quot;&gt;&lt;label for=&quot;cor&quot;&gt;Cores&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;cor&quot; min=&quot;0&quot; max=&quot;4&quot; step=&quot;1&quot; value=&quot;2&quot;&gt;&lt;b id=&quot;corv&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;sl&quot;&gt;&lt;label for=&quot;cac&quot;&gt;Cache size&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;cac&quot; min=&quot;0&quot; max=&quot;5&quot; step=&quot;1&quot; value=&quot;2&quot;&gt;&lt;b id=&quot;cacv&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;sl&quot;&gt;&lt;label for=&quot;ram&quot;&gt;Main memory&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;ram&quot; min=&quot;0&quot; max=&quot;4&quot; step=&quot;1&quot; value=&quot;2&quot;&gt;&lt;b id=&quot;ramv&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;sl&quot;&gt;&lt;label for=&quot;wrd&quot;&gt;Word length&lt;/label&gt;&lt;input type=&quot;range&quot; id=&quot;wrd&quot; min=&quot;0&quot; max=&quot;1&quot; step=&quot;1&quot; value=&quot;1&quot;&gt;&lt;b id=&quot;wrdv&quot;&gt;&lt;/b&gt;&lt;/div&gt;
+  &lt;div class=&quot;res&quot; id=&quot;res&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;fac&quot; id=&quot;fac&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;say&quot; id=&quot;why&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;note&quot;&gt;This is a simplified teaching model with illustrative numbers (not a benchmark). It combines memory stall time, Amdahl&#x27;s law for cores, a paging penalty for too little RAM, and a small gain for 64-bit data handling.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;3. Summary table&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tb&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Factor&lt;/th&gt;&lt;th&gt;What it improves&lt;/th&gt;&lt;th&gt;When it matters most&lt;/th&gt;&lt;th&gt;Limit of raising clock alone&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Clock speed&lt;/td&gt;&lt;td&gt;Cycles per second&lt;/td&gt;&lt;td&gt;CPU-bound, single-thread tasks with data in cache&lt;/td&gt;&lt;td&gt;Heat/power rise sharply; memory does not speed up&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Cache size&lt;/td&gt;&lt;td&gt;Fewer waits for slow RAM&lt;/td&gt;&lt;td&gt;Large working sets, repeated data access&lt;/td&gt;&lt;td&gt;A fast CPU just waits faster on cache misses&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Word length&lt;/td&gt;&lt;td&gt;Data and address width per operation&lt;/td&gt;&lt;td&gt;Large numbers, big data, more than 4 GB addressing&lt;/td&gt;&lt;td&gt;A 32-bit CPU at any speed cannot use more than 4 GB RAM&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Number of cores&lt;/td&gt;&lt;td&gt;Work done in parallel&lt;/td&gt;&lt;td&gt;Multitasking and parallel software&lt;/td&gt;&lt;td&gt;One core cannot share a parallel job&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Main memory capacity&lt;/td&gt;&lt;td&gt;Avoids swapping to disk&lt;/td&gt;&lt;td&gt;Many apps or large files open&lt;/td&gt;&lt;td&gt;Paging to disk is thousands of times slower than RAM&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043), BPT-109 Assignment-2.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function $(x){return document.getElementById(x)}
+var F=[
+[&quot;Clock speed&quot;,
+ &quot;&lt;p&gt;&lt;b&gt;What it does:&lt;/b&gt; sets how many cycles the CPU runs per second. Execution time = instructions × cycles per instruction ÷ clock rate, so clock is only one of three terms.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Where the statement is right:&lt;/b&gt; for a CPU-bound, single-threaded program whose data is in cache, performance rises almost in proportion to clock.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Where it fails:&lt;/b&gt; RAM speed does not rise with the CPU clock, so a faster CPU spends more cycles waiting. Power grows faster than clock (roughly with frequency × voltage²), causing heat; this is why manufacturers moved to multi-core designs.&lt;/p&gt;&quot;],
+[&quot;Cache size&quot;,
+ &quot;&lt;p&gt;&lt;b&gt;What it does:&lt;/b&gt; keeps frequently used data close to the CPU so it need not wait for slow main memory.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Critique:&lt;/b&gt; a larger cache raises the hit rate and cuts stall time. If the cache is too small, a faster clock only means the CPU reaches the next wait sooner, so gains shrink (the &#x27;memory wall&#x27;).&lt;/p&gt;&quot;],
+[&quot;Word length&quot;,
+ &quot;&lt;p&gt;&lt;b&gt;What it does:&lt;/b&gt; the number of bits processed and addressed at once (for example 32-bit or 64-bit).&lt;/p&gt;&lt;p&gt;&lt;b&gt;Critique:&lt;/b&gt; a longer word moves more data per instruction and handles large numbers in fewer steps. A 32-bit CPU can address only 4 GB of RAM, so no clock increase lets it use more memory.&lt;/p&gt;&quot;],
+[&quot;Number of cores&quot;,
+ &quot;&lt;p&gt;&lt;b&gt;What it does:&lt;/b&gt; runs several instruction streams at the same time.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Critique:&lt;/b&gt; multitasking and parallel software gain much from extra cores, which a higher clock on one core cannot match. The gain is limited by the part of the program that must run serially (Amdahl&#x27;s law), so cores do not help purely sequential programs.&lt;/p&gt;&quot;],
+[&quot;Main memory capacity&quot;,
+ &quot;&lt;p&gt;&lt;b&gt;What it does:&lt;/b&gt; holds the programs and data currently in use.&lt;/p&gt;&lt;p&gt;&lt;b&gt;Critique:&lt;/b&gt; when RAM is too small the operating system swaps data to disk, which is thousands of times slower than RAM. A fast CPU then sits idle, so adding RAM can speed up a system more than a faster clock.&lt;/p&gt;&quot;]
+];
+var tabs=$(&quot;tabs&quot;);
+function showF(i){
+  [].forEach.call(tabs.children,function(t,j){t.setAttribute(&quot;aria-selected&quot;,j===i)});
+  $(&quot;panel&quot;).innerHTML=&quot;&lt;h3&gt;&quot;+F[i][0]+&quot;&lt;/h3&gt;&quot;+F[i][1];
+}
+F.forEach(function(f,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.setAttribute(&quot;role&quot;,&quot;tab&quot;);b.textContent=f[0];
+  b.onclick=function(){showF(i)};tabs.appendChild(b);
+});
+showF(0);
+
+var CORES=[1,2,4,8,16],CACHE=[1,2,4,8,16,32],RAM=[2,4,8,16,32],WORD=[32,64];
+var MISS=[0.020,0.014,0.010,0.007,0.005,0.004];
+var WL=[
+ {n:&quot;Everyday single-thread&quot;,p:0.1,ws:2,mm:1,wf:1.03},
+ {n:&quot;Mixed multitasking&quot;,p:0.6,ws:6,mm:1.3,wf:1.06},
+ {n:&quot;Data-heavy parallel&quot;,p:0.95,ws:16,mm:2,wf:1.15}
+];
+var wi=1;
+var BASE={clock:3,cores:4,cache:4,ram:8,word:64};
+function cfg(){return{clock:+$(&quot;clk&quot;).value,cores:CORES[+$(&quot;cor&quot;).value],cache:CACHE[+$(&quot;cac&quot;).value],ram:RAM[+$(&quot;ram&quot;).value],word:WORD[+$(&quot;wrd&quot;).value]}}
+function parts(c,w){
+  var miss=MISS[CACHE.indexOf(c.cache)]*w.mm;
+  var t=1/c.clock+0.3*miss*60;
+  var ipt=1/t;
+  var coreS=1/((1-w.p)+w.p/c.cores);
+  var eff=c.word===32?Math.min(c.ram,4):c.ram;
+  var page=eff&gt;=w.ws?1:1+4*(1-eff/w.ws);
+  var wf=c.word===64?w.wf:1;
+  return{ipt:ipt,core:coreS,page:1/page,word:wf};
+}
+function ratio(a,b){return a/b}
+function fmt(x){return x.toFixed(2)+&quot;×&quot;}
+function calc(){
+  var c=cfg(),w=WL[wi];
+  $(&quot;clkv&quot;).textContent=c.clock.toFixed(1)+&quot; GHz&quot;;
+  $(&quot;corv&quot;).textContent=c.cores;
+  $(&quot;cacv&quot;).textContent=c.cache+&quot; MB&quot;;
+  $(&quot;ramv&quot;).textContent=c.ram+&quot; GB&quot;;
+  $(&quot;wrdv&quot;).textContent=c.word+&quot;-bit&quot;;
+  var p=parts(c,w),b=parts(BASE,w);
+  var r={clk:ratio(p.ipt,b.ipt),core:ratio(p.core,b.core),page:ratio(p.page,b.page),word:ratio(p.word,b.word)};
+  var tot=r.clk*r.core*r.page*r.word,idx=Math.round(tot*100);
+  var scale=Math.max(200,idx*1.1);
+  $(&quot;res&quot;).innerHTML=
+   &quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;Baseline&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill base&#x27; style=&#x27;width:&quot;+(100/scale*100)+&quot;%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;b&gt;100&lt;/b&gt;&lt;/div&gt;&quot;+
+   &quot;&lt;div class=&#x27;bar&#x27;&gt;&lt;span&gt;Your system&lt;/span&gt;&lt;div class=&#x27;track&#x27;&gt;&lt;div class=&#x27;fill&#x27; style=&#x27;width:&quot;+(idx/scale*100)+&quot;%&#x27;&gt;&lt;/div&gt;&lt;/div&gt;&lt;b&gt;&quot;+idx+&quot;&lt;/b&gt;&lt;/div&gt;&quot;;
+  function st(l,v){return &quot;&lt;div class=&#x27;stat &quot;+(v&gt;1.005?&quot;up&quot;:(v&lt;0.995?&quot;dn&quot;:&quot;&quot;))+&quot;&#x27;&gt;&quot;+l+&quot;&lt;br&gt;&lt;b&gt;&quot;+fmt(v)+&quot;&lt;/b&gt;&lt;/div&gt;&quot;}
+  $(&quot;fac&quot;).innerHTML=st(&quot;Clock + cache (stall time)&quot;,r.clk)+st(&quot;Cores (Amdahl)&quot;,r.core)+st(&quot;RAM / paging&quot;,r.page)+st(&quot;Word length&quot;,r.word);
+  var cr=c.clock/BASE.clock,msg;
+  if(cr&gt;1.01&amp;&amp;tot&lt;cr*0.85){
+    msg=&quot;&lt;b&gt;Clock is &quot;+cr.toFixed(2)+&quot;× the baseline, but overall performance is only &quot;+tot.toFixed(2)+&quot;×.&lt;/b&gt; &quot;;
+    var low=Math.min(r.core,r.page,r.word);
+    if(low===r.page&amp;&amp;r.page&lt;0.99)msg+=&quot;Too little RAM is forcing slow swapping to disk.&quot;;
+    else if(low===r.core&amp;&amp;r.core&lt;0.99)msg+=&quot;Too few cores for this workload.&quot;;
+    else msg+=&quot;Memory delays (cache misses) and the serial part of the program limit the gain: this is the diminishing return of raising clock alone.&quot;;
+  }else if(tot&gt;1.15)msg=&quot;&lt;b&gt;Overall performance is &quot;+tot.toFixed(2)+&quot;× the baseline.&lt;/b&gt; Gains come from the factors that were the real bottleneck for this workload.&quot;;
+  else if(tot&lt;0.9)msg=&quot;&lt;b&gt;Overall performance fell to &quot;+tot.toFixed(2)+&quot;× the baseline.&lt;/b&gt; Reducing cores, cache or RAM can outweigh clock speed.&quot;;
+  else msg=&quot;&lt;b&gt;Close to baseline (&quot;+tot.toFixed(2)+&quot;×).&lt;/b&gt; Try raising only the clock, then try a different upgrade.&quot;;
+  $(&quot;why&quot;).innerHTML=msg;
+}
+[&quot;clk&quot;,&quot;cor&quot;,&quot;cac&quot;,&quot;ram&quot;,&quot;wrd&quot;].forEach(function(id){$(id).oninput=calc});
+WL.forEach(function(w,i){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.textContent=w.n;b.setAttribute(&quot;aria-selected&quot;,i===wi);
+  b.onclick=function(){wi=i;[].forEach.call($(&quot;wl&quot;).children,function(t,j){t.setAttribute(&quot;aria-selected&quot;,j===i)});calc()};
+  $(&quot;wl&quot;).appendChild(b);
+});
+function set(clk,cor,cac,ram,wrd){$(&quot;clk&quot;).value=clk;$(&quot;cor&quot;).value=cor;$(&quot;cac&quot;).value=cac;$(&quot;ram&quot;).value=ram;$(&quot;wrd&quot;).value=wrd;calc()}
+[[&quot;Baseline&quot;,[3,2,2,2,1]],[&quot;Clock only: 6 GHz&quot;,[6,2,2,2,1]],[&quot;Balanced upgrade&quot;,[4,3,3,3,1]],[&quot;Fast CPU, 32-bit, 2 GB RAM&quot;,[6,2,2,0,0]]].forEach(function(p){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.textContent=p[0];
+  b.onclick=function(){set.apply(null,p[1])};$(&quot;pre&quot;).appendChild(b);
+});
+calc();
+
+var qs=[
+[&quot;Why does a 6 GHz CPU with a tiny cache not run twice as fast as a 3 GHz one?&quot;,[&quot;It waits longer for data from main memory&quot;,&quot;Its clock is not real&quot;,&quot;Cache raises power use&quot;],0],
+[&quot;Which limits a 32-bit CPU regardless of clock speed?&quot;,[&quot;Addressing only 4 GB of RAM&quot;,&quot;Having no cache&quot;,&quot;Running only one program&quot;],0],
+[&quot;Extra cores help least when a program is:&quot;,[&quot;Highly parallel&quot;,&quot;Mostly sequential&quot;,&quot;Multitasking&quot;],1],
+[&quot;Which statement best critiques the claim?&quot;,[&quot;Clock speed is the only factor&quot;,&quot;Balanced cache, cores, word length and RAM matter as well&quot;,&quot;Only RAM matters&quot;],1]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+<section class="qs" id="s7" hidden><iframe title="Q8 Lab system design" data-srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;Q8 – Computer Lab Design | Khushi 1826043&lt;/title&gt;
+&lt;style&gt;
+:root{--bg:#f3f6f9;--card:#fff;--ink:#14212e;--mute:#566574;--line:#d3dde6;--a:#0f5f8c;--b:#c2410c;--ok:#1b7a4b;--bad:#b3261e;--hl:#fff3c4;--warn:#9a6700;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--card:#17222d;--ink:#e8eef4;--mute:#9fb0be;--line:#2b3b4a;--a:#5db6e8;--b:#f59a63;--ok:#5fd394;--bad:#ff8a80;--hl:#4a4015;--warn:#f2c14e}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Georgia,&quot;Times New Roman&quot;,serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+header{border-left:6px solid var(--a);padding:6px 0 6px 16px;margin-bottom:22px}
+h1{font:700 1.5rem/1.25 &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:0 0 6px}
+.meta{font-family:Arial,sans-serif;color:var(--mute);font-size:.92rem}
+.q{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-family:Arial,sans-serif;font-size:.95rem;margin-bottom:22px}
+h2{font:700 1.2rem &quot;Trebuchet MS&quot;,Arial,sans-serif;margin:30px 0 6px}
+p.hint{margin:0 0 12px;color:var(--mute);font-family:Arial,sans-serif;font-size:.9rem}
+.verdict{background:var(--card);border:2px solid var(--ok);border-radius:8px;padding:14px 16px;font-size:.98rem}
+.verdict b{font-family:&quot;Trebuchet MS&quot;,Arial,sans-serif}
+table.tb{width:100%;border-collapse:collapse;background:var(--card);font-family:Arial,sans-serif;font-size:.88rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px;text-align:left;vertical-align:top}
+.tb th{background:var(--a);color:#fff}
+.tb td:first-child{font-weight:700}
+.scroll{overflow-x:auto}
+.cols{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.box{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--a);border-radius:8px;padding:12px 14px;font-size:.93rem}
+.box h3{margin:0 0 4px;font:700 1rem &quot;Trebuchet MS&quot;,Arial,sans-serif}
+.sim{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;font-family:Arial,sans-serif}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.grp{margin:12px 0 4px;font-weight:700;font-size:.9rem}
+.grp small{font-weight:400;color:var(--mute)}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.o{all:unset;cursor:pointer;padding:8px 12px;border:2px solid var(--line);border-radius:6px;font-size:.86rem;background:var(--card);line-height:1.3}
+.o small{display:block;color:var(--mute);font-size:.76rem}
+.o[aria-pressed=true]{border-color:var(--b);background:var(--hl)}
+.tab{all:unset;cursor:pointer;padding:8px 14px;border:1px solid var(--line);border-radius:20px;font:600 .9rem Arial,sans-serif;background:var(--card)}
+.tab[aria-pressed=true]{background:var(--b);border-color:var(--b);color:#fff}
+input[type=range]{width:240px;max-width:100%}
+.track{background:var(--bg);border:1px solid var(--line);border-radius:5px;height:24px;overflow:hidden;margin:8px 0}
+.fill{height:100%;background:var(--a);transition:width .3s}
+.fill.over{background:var(--bad)}
+.tot{font-size:1rem}
+.chk{list-style:none;padding:0;margin:10px 0 0}
+.chk li{padding:6px 10px;border-left:4px solid var(--line);margin:4px 0;font-size:.9rem;background:var(--bg);border-radius:0 6px 6px 0}
+.chk li.ok{border-left-color:var(--ok)}
+.chk li.warn{border-left-color:var(--warn)}
+.chk li.bad{border-left-color:var(--bad)}
+.note{font-size:.8rem;color:var(--mute);margin-top:8px;font-family:Arial,sans-serif}
+.btn{all:unset;cursor:pointer;background:var(--a);color:#fff;padding:9px 16px;border-radius:6px;font:600 .92rem Arial,sans-serif;margin-right:8px}
+.btn.alt{background:transparent;color:var(--a);border:1px solid var(--a)}
+@media (prefers-color-scheme:dark){.btn,.tab[aria-pressed=true],.tb th{color:#0f1720}}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible,.o:focus-visible,input:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+.qz{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:12px}
+.qz b{font-family:Arial,sans-serif}
+.opt{all:unset;cursor:pointer;display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:6px;font-family:Arial,sans-serif;font-size:.94rem;background:var(--card)}
+.opt.right{border-color:var(--ok);background:rgba(27,122,75,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(179,38,30,.13)}
+#score{font:700 1rem Arial,sans-serif;margin:10px 0}
+footer{margin-top:34px;font-family:Arial,sans-serif;font-size:.85rem;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+@media print{.btn,#quiz,#score,.pre{display:none}body{background:#fff;color:#000}}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+&lt;header&gt;
+  &lt;h1&gt;BPT-109 Assignment-2 – Question 8&lt;/h1&gt;
+  &lt;div class=&quot;meta&quot;&gt;&lt;b&gt;Name:&lt;/b&gt; Khushi &amp;nbsp;|&amp;nbsp; &lt;b&gt;Roll No.:&lt;/b&gt; 1826043 &amp;nbsp;|&amp;nbsp; &lt;b&gt;Level:&lt;/b&gt; Creating (Synthesis) &amp;nbsp;|&amp;nbsp; &lt;b&gt;Keyword:&lt;/b&gt; Design&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class=&quot;q&quot;&gt;&lt;b&gt;Question:&lt;/b&gt; Design a balanced processor, memory and storage configuration for a computer lab of a college serving 60 students. Propose a coherent specification for the CPU, main memory (RAM/cache), primary storage and a backup/mass storage solution, justifying how the choices work together within a limited budget.&lt;/div&gt;
+
+&lt;h2&gt;Proposed design&lt;/h2&gt;
+&lt;div class=&quot;verdict&quot;&gt;&lt;b&gt;60 identical mid-range PCs plus one shared storage server, with an independent backup.&lt;/b&gt; Each PC has a 6-core CPU with about 12 MB cache, 16 GB RAM and a 512 GB SSD. A 4-bay NAS in RAID 5 (about 12 TB usable) stores student work and software images, and a separate backup copy is kept on rotated external hard disks. The money goes where it removes bottlenecks (RAM and SSD) instead of into the most expensive CPU. Estimated cost is about 94% of a $32,000 budget, leaving a contingency.&lt;/div&gt;
+
+&lt;h2&gt;1. Specification and justification&lt;/h2&gt;
+&lt;div class=&quot;scroll&quot;&gt;&lt;table class=&quot;tb&quot;&gt;
+&lt;tr&gt;&lt;th&gt;Component&lt;/th&gt;&lt;th&gt;Specification&lt;/th&gt;&lt;th&gt;Why this choice&lt;/th&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;CPU&lt;/td&gt;&lt;td&gt;6-core, 64-bit, about 3.5 GHz, 12 MB shared cache (per PC)&lt;/td&gt;&lt;td&gt;Enough for programming, office work and light design. Several cores keep a PC responsive when students run an IDE, browser and other tools together. The cache reduces waits for RAM.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Main memory&lt;/td&gt;&lt;td&gt;16 GB DDR4/DDR5 RAM per PC (cache is built into the CPU)&lt;/td&gt;&lt;td&gt;8 GB is tight for a modern OS with several tools, and RAM shortage causes slow swapping. 32 GB is wasted for this CPU and workload. 64-bit CPU and OS are needed to use more than 4 GB.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Primary storage&lt;/td&gt;&lt;td&gt;512 GB SSD per PC&lt;/td&gt;&lt;td&gt;Fast boot and application loading for 60 students at the same time; holds OS, software and temporary files. Student documents live on the NAS, so local disks stay small and replaceable.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Mass storage&lt;/td&gt;&lt;td&gt;NAS, 4 × 4 TB hard disks in RAID 5 (about 12 TB usable)&lt;/td&gt;&lt;td&gt;Hard disks give the best capacity per cost for shared data. RAID 5 survives one disk failure. Estimated need is about 6 TB (60 students × about 50 GB plus images), so this allows growth.&lt;/td&gt;&lt;/tr&gt;
+&lt;tr&gt;&lt;td&gt;Backup&lt;/td&gt;&lt;td&gt;Weekly full plus daily incremental to two rotated external HDDs, one kept in another room&lt;/td&gt;&lt;td&gt;RAID is not a backup: it cannot undo deletion, ransomware or fire. Rotated offline disks are cheap and protect against all three. Tape would be more than this lab needs.&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;&lt;/div&gt;
+
+&lt;h2&gt;2. How the parts work together&lt;/h2&gt;
+&lt;div class=&quot;cols&quot;&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;h3&gt;Speed path&lt;/h3&gt;CPU cores use the cache first, then 16 GB RAM, then the SSD. Each level is sized so that none is much slower than the one before, so the CPU is not left waiting.&lt;/div&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;h3&gt;Capacity path&lt;/h3&gt;PC SSDs hold only software. Student data goes over the network to the NAS, which is protected by RAID and copied to backup. One image restores any PC quickly.&lt;/div&gt;
+  &lt;div class=&quot;box&quot;&gt;&lt;h3&gt;Budget logic&lt;/h3&gt;Spend on RAM and SSD first (large effect on user experience), pick a mid CPU (diminishing returns above it), and keep money for redundancy and backup, which protect the lab&#x27;s data.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;3. Try it: build and check your own configuration&lt;/h2&gt;
+&lt;p class=&quot;hint&quot;&gt;Change the choices and watch the cost and balance checks. Prices are illustrative estimates.&lt;/p&gt;
+&lt;div class=&quot;sim&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;label for=&quot;bud&quot;&gt;&lt;b&gt;Budget:&lt;/b&gt;&lt;/label&gt;
+    &lt;input type=&quot;range&quot; id=&quot;bud&quot; min=&quot;20000&quot; max=&quot;50000&quot; step=&quot;1000&quot; value=&quot;32000&quot;&gt;
+    &lt;b id=&quot;budv&quot;&gt;&lt;/b&gt;
+    &lt;button class=&quot;tab&quot; id=&quot;cur&quot; aria-pressed=&quot;false&quot;&gt;Show in ₹&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;pre&quot; id=&quot;pre&quot;&gt;&lt;/div&gt;
+  &lt;div id=&quot;groups&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;track&quot; id=&quot;trk&quot;&gt;&lt;div class=&quot;fill&quot; id=&quot;fill&quot;&gt;&lt;/div&gt;&lt;/div&gt;
+  &lt;div class=&quot;tot&quot; id=&quot;tot&quot;&gt;&lt;/div&gt;
+  &lt;ul class=&quot;chk&quot; id=&quot;chk&quot;&gt;&lt;/ul&gt;
+  &lt;div class=&quot;note&quot;&gt;Each PC also includes a fixed $200 for board, case, power supply, monitor, keyboard and mouse. Networking, UPS, furniture and software licences are not included. Prices are approximate and ₹ uses about 85 per $; replace them with real quotes.&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;h2&gt;Check your understanding&lt;/h2&gt;
+&lt;div id=&quot;quiz&quot;&gt;&lt;/div&gt;
+&lt;div id=&quot;score&quot;&gt;&lt;/div&gt;
+&lt;button class=&quot;btn alt&quot; id=&quot;qrst&quot;&gt;Reset quiz&lt;/button&gt;
+&lt;button class=&quot;btn&quot; onclick=&quot;window.print()&quot;&gt;Print / save as PDF&lt;/button&gt;
+
+&lt;footer&gt;Submitted by Khushi (Roll No. 1826043), BPT-109 Assignment-2.&lt;/footer&gt;
+&lt;/div&gt;
+
+&lt;script&gt;
+function $(x){return document.getElementById(x)}
+var N=60,BASE=200,NEED=6;
+var G=[
+{id:&quot;cpu&quot;,n:&quot;CPU (per PC)&quot;,o:[[&quot;4-core, 6 MB cache&quot;,110],[&quot;6-core, 12 MB cache&quot;,180],[&quot;8-core, 24 MB cache&quot;,300]]},
+{id:&quot;ram&quot;,n:&quot;RAM (per PC)&quot;,o:[[&quot;8 GB&quot;,25],[&quot;16 GB&quot;,50],[&quot;32 GB&quot;,100]]},
+{id:&quot;loc&quot;,n:&quot;Primary storage (per PC)&quot;,o:[[&quot;256 GB SSD&quot;,25],[&quot;512 GB SSD&quot;,40],[&quot;1 TB HDD&quot;,35]]},
+{id:&quot;cen&quot;,n:&quot;Shared mass storage (lab)&quot;,o:[[&quot;NAS RAID 1, 4 TB usable&quot;,700],[&quot;NAS RAID 5, 12 TB usable&quot;,1400],[&quot;NAS RAID 6, 16 TB usable&quot;,2000]]},
+{id:&quot;bak&quot;,n:&quot;Backup (lab)&quot;,o:[[&quot;One external HDD&quot;,150],[&quot;Two rotated external HDDs&quot;,600],[&quot;Tape drive + 8 cartridges&quot;,3500]]}
+];
+var S={cpu:1,ram:1,loc:1,cen:1,bak:1},cur=&quot;USD&quot;;
+function money(v){return cur===&quot;USD&quot;?&quot;$&quot;+Math.round(v).toLocaleString(&quot;en-US&quot;):&quot;₹&quot;+Math.round(v*85).toLocaleString(&quot;en-IN&quot;)}
+function pick(g){return G.filter(function(x){return x.id===g})[0].o[S[g]]}
+function render(){
+  var h=&quot;&quot;;
+  G.forEach(function(g){
+    h+=&quot;&lt;div class=&#x27;grp&#x27;&gt;&quot;+g.n+&quot;&lt;/div&gt;&lt;div class=&#x27;opts&#x27;&gt;&quot;;
+    g.o.forEach(function(o,i){h+=&quot;&lt;button class=&#x27;o&#x27; data-g=&#x27;&quot;+g.id+&quot;&#x27; data-i=&#x27;&quot;+i+&quot;&#x27; aria-pressed=&#x27;&quot;+(S[g.id]===i)+&quot;&#x27;&gt;&quot;+o[0]+&quot;&lt;small&gt;&quot;+money(o[1])+(g.id===&quot;cen&quot;||g.id===&quot;bak&quot;?&quot;&quot;:&quot; each&quot;)+&quot;&lt;/small&gt;&lt;/button&gt;&quot;});
+    h+=&quot;&lt;/div&gt;&quot;;
+  });
+  $(&quot;groups&quot;).innerHTML=h;
+  [].forEach.call(document.querySelectorAll(&quot;.o&quot;),function(b){b.onclick=function(){S[b.dataset.g]=+b.dataset.i;render()}});
+  calc();
+}
+function calc(){
+  var bud=+$(&quot;bud&quot;).value;$(&quot;budv&quot;).textContent=money(bud);
+  var perPc=BASE+pick(&quot;cpu&quot;)[1]+pick(&quot;ram&quot;)[1]+pick(&quot;loc&quot;)[1];
+  var total=perPc*N+pick(&quot;cen&quot;)[1]+pick(&quot;bak&quot;)[1];
+  var pct=total/bud*100;
+  $(&quot;fill&quot;).style.width=Math.min(100,pct)+&quot;%&quot;;
+  $(&quot;fill&quot;).className=&quot;fill&quot;+(total&gt;bud?&quot; over&quot;:&quot;&quot;);
+  $(&quot;tot&quot;).innerHTML=&quot;&lt;b&gt;Total: &quot;+money(total)+&quot;&lt;/b&gt; (&quot;+Math.round(pct)+&quot;% of budget) &amp;nbsp;|&amp;nbsp; Per PC: &quot;+money(perPc)+&quot; &amp;nbsp;|&amp;nbsp; &quot;+(total&lt;=bud?&quot;Left over: &quot;+money(bud-total):&quot;Over by: &quot;+money(total-bud));
+  var C=[];
+  function add(t,m){C.push([t,m])}
+  if(total&gt;bud)add(&quot;bad&quot;,&quot;Over budget by &quot;+money(total-bud)+&quot;. Lower a component choice.&quot;);
+  else if(bud-total&lt;bud*0.05)add(&quot;warn&quot;,&quot;Less than 5% contingency left for repairs, spares and price changes.&quot;);
+  else add(&quot;ok&quot;,&quot;Within budget with at least 5% contingency.&quot;);
+  if(S.cpu===2&amp;&amp;S.ram===0)add(&quot;warn&quot;,&quot;8 cores with 8 GB RAM: the CPU will often wait on memory. Raise RAM or lower the CPU.&quot;);
+  else if(S.cpu===0&amp;&amp;S.ram===2)add(&quot;warn&quot;,&quot;32 GB RAM with a 4-core CPU: the extra RAM will be underused. Spend elsewhere.&quot;);
+  else add(&quot;ok&quot;,&quot;CPU and RAM are well matched.&quot;);
+  if(S.ram===0)add(&quot;warn&quot;,&quot;8 GB RAM is tight for an OS plus IDE and browser; expect swapping.&quot;);
+  if(S.loc===2)add(&quot;warn&quot;,&quot;A hard disk as boot drive makes 60 PCs slow to start and load software. Choose an SSD.&quot;);
+  else if(S.loc===0)add(&quot;warn&quot;,&quot;256 GB SSD may fill up with software and temporary files.&quot;);
+  else add(&quot;ok&quot;,&quot;512 GB SSD gives fast loading with enough room for software.&quot;);
+  var cap=[4,12,16][S.cen];
+  if(cap&lt;NEED)add(&quot;bad&quot;,&quot;Shared storage (&quot;+cap+&quot; TB) is below the estimated &quot;+NEED+&quot; TB need (60 students × about 50 GB plus images).&quot;);
+  else add(&quot;ok&quot;,&quot;Shared storage of &quot;+cap+&quot; TB covers the estimated &quot;+NEED+&quot; TB need with room to grow.&quot;);
+  if(S.cen===0)add(&quot;warn&quot;,&quot;RAID 1 tolerates one disk failure but offers little capacity growth.&quot;);
+  if(S.bak===0)add(&quot;warn&quot;,&quot;A single backup disk is itself a single point of failure and is probably kept next to the NAS.&quot;);
+  else if(S.bak===2&amp;&amp;total&gt;0&amp;&amp;3500&gt;bud*0.1)add(&quot;warn&quot;,&quot;Tape costs over 10% of the budget and exceeds the needs of a roughly &quot;+NEED+&quot; TB lab.&quot;);
+  else add(&quot;ok&quot;,&quot;Backup is separate from the NAS, so RAID failure, deletion or ransomware can be recovered from.&quot;);
+  var ok=C.filter(function(c){return c[0]===&quot;ok&quot;}).length;
+  $(&quot;chk&quot;).innerHTML=C.map(function(c){return &quot;&lt;li class=&#x27;&quot;+c[0]+&quot;&#x27;&gt;&quot;+(c[0]===&quot;ok&quot;?&quot;✓ &quot;:c[0]===&quot;warn&quot;?&quot;⚠ &quot;:&quot;✗ &quot;)+c[1]+&quot;&lt;/li&gt;&quot;}).join(&quot;&quot;)+
+   &quot;&lt;li class=&#x27;&quot;+(ok===C.length?&quot;ok&quot;:&quot;warn&quot;)+&quot;&#x27;&gt;&lt;b&gt;Balance: &quot;+ok+&quot; of &quot;+C.length+&quot; checks passed.&lt;/b&gt;&lt;/li&gt;&quot;;
+}
+$(&quot;bud&quot;).oninput=calc;
+$(&quot;cur&quot;).onclick=function(){cur=cur===&quot;USD&quot;?&quot;INR&quot;:&quot;USD&quot;;this.textContent=cur===&quot;USD&quot;?&quot;Show in ₹&quot;:&quot;Show in $&quot;;this.setAttribute(&quot;aria-pressed&quot;,cur===&quot;INR&quot;);render()};
+[[&quot;Recommended design&quot;,{cpu:1,ram:1,loc:1,cen:1,bak:1}],[&quot;Cheapest&quot;,{cpu:0,ram:0,loc:0,cen:0,bak:0}],[&quot;Top spec&quot;,{cpu:2,ram:2,loc:1,cen:2,bak:2}],[&quot;Fast CPU, weak RAM and disk&quot;,{cpu:2,ram:0,loc:2,cen:1,bak:1}]].forEach(function(p){
+  var b=document.createElement(&quot;button&quot;);b.className=&quot;tab&quot;;b.textContent=p[0];
+  b.onclick=function(){S=JSON.parse(JSON.stringify(p[1]));render()};$(&quot;pre&quot;).appendChild(b);
+});
+render();
+
+var qs=[
+[&quot;Why is RAID 5 alone not a sufficient backup?&quot;,[&quot;It cannot store 12 TB&quot;,&quot;It cannot recover from deletion, ransomware or fire&quot;,&quot;It is slower than a single disk&quot;],1],
+[&quot;Why use SSDs in the PCs and hard disks in the NAS?&quot;,[&quot;SSDs are fast for loading software; HDDs give cheap shared capacity&quot;,&quot;SSDs are cheaper per TB&quot;,&quot;HDDs are faster&quot;],0],
+[&quot;Why not choose the 8-core CPU with 8 GB RAM?&quot;,[&quot;CPU would be limited by memory&quot;,&quot;Cores need no RAM&quot;,&quot;8 cores cost less&quot;],0],
+[&quot;What does the cache do in this design?&quot;,[&quot;Stores student files&quot;,&quot;Holds frequently used data close to the CPU to reduce waiting&quot;,&quot;Backs up the NAS&quot;],1]
+];
+var done=0,sc=0;
+function build(){
+  $(&quot;quiz&quot;).innerHTML=&quot;&quot;;done=0;sc=0;$(&quot;score&quot;).textContent=&quot;&quot;;
+  qs.forEach(function(q,qi){
+    var d=document.createElement(&quot;div&quot;);d.className=&quot;qz&quot;;
+    d.innerHTML=&quot;&lt;b&gt;Q&quot;+(qi+1)+&quot;. &quot;+q[0]+&quot;&lt;/b&gt;&quot;;
+    var ans=false;
+    q[1].forEach(function(o,oi){
+      var b=document.createElement(&quot;button&quot;);b.className=&quot;opt&quot;;b.textContent=o;
+      b.onclick=function(){
+        if(ans)return;ans=true;done++;
+        d.querySelectorAll(&quot;.opt&quot;)[q[2]].classList.add(&quot;right&quot;);
+        if(oi===q[2])sc++;else b.classList.add(&quot;wrong&quot;);
+        if(done===qs.length)$(&quot;score&quot;).textContent=&quot;Score: &quot;+sc+&quot; / &quot;+qs.length+(sc===qs.length?&quot; – excellent!&quot;:&quot;&quot;);
+      };
+      d.appendChild(b);
+    });
+    $(&quot;quiz&quot;).appendChild(d);
+  });
+}
+$(&quot;qrst&quot;).onclick=build;build();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+" sandbox="allow-scripts allow-same-origin allow-modals"></iframe></section>
+
+<script>
+var cur=0,secs=[].slice.call(document.querySelectorAll(".qs")),nbs=[].slice.call(document.querySelectorAll(".nb"));
+function fit(fr){try{var d=fr.contentDocument;fr.style.height=d.documentElement.scrollHeight+"px"}catch(e){}}
+function load(fr){
+  if(fr.dataset.done)return;fr.dataset.done=1;
+  fr.onload=function(){
+    fit(fr);
+    try{new ResizeObserver(function(){fit(fr)}).observe(fr.contentDocument.body)}catch(e){}
+    setTimeout(function(){fit(fr)},300);
+  };
+  fr.srcdoc=fr.dataset.srcdoc;
+}
+function go(i){
+  cur=i;
+  secs.forEach(function(s,j){s.hidden=j!==i});
+  nbs.forEach(function(b,j){b.setAttribute("aria-pressed",j===i)});
+  var fr=secs[i].querySelector("iframe");load(fr);fit(fr);
+  window.scrollTo(0,0);
+  nbs[i].scrollIntoView({block:"nearest",inline:"center"});
+  history.replaceState(null,"","#q"+(i+1));
+}
+nbs.forEach(function(b){b.onclick=function(){go(+b.dataset.i)}});
+document.getElementById("prev").onclick=function(){go(Math.max(0,cur-1))};
+document.getElementById("next").onclick=function(){go(Math.min(secs.length-1,cur+1))};
+document.getElementById("all").onclick=function(){
+  secs.forEach(function(s){s.hidden=false;load(s.querySelector("iframe"))});
+  setTimeout(function(){window.print()},800);
+};
+window.addEventListener("resize",function(){secs.forEach(function(s){fit(s.querySelector("iframe"))})});
+var h=(location.hash.match(/^#q([1-8])$/)||[])[1];
+go(h?+h-1:0);
+</script></body></html>
